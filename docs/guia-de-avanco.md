@@ -13,7 +13,7 @@ A distribuição das aulas por incremento é uma **sugestão**. Os totais por pr
 **Em cada incremento:**
 
 1. Leia o cenário e o incremento no enunciado. No `diario.md`, registre **o que sabemos**, **o que precisamos saber** e **como investigar**.
-2. Estude as seções do material indicadas na coluna *Leitura* das tabelas abaixo. Os exemplos usam contextos **diferentes** dos enunciados: eles ensinam a técnica; a adaptação é da equipe.
+2. Estude as seções do material indicadas na coluna *Leitura* das tabelas abaixo. Os exemplos usam contextos **diferentes** dos enunciados: eles ensinam a técnica; a adaptação é sua.
 3. Escreva o **contrato** e os **casos de teste** antes do código.
 4. Escreva o algoritmo em Portugol e faça o teste de mesa.
 5. Implemente em C e compile **sem avisos**: `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`.
@@ -49,7 +49,7 @@ Material: [Material 0](../materiais/00-pensamento-algoritmico.md).
 | Aulas | Missão | Leitura | Evidência |
 |---|---|---|---|
 | 1–2 | 1. Classificar exemplos; fluxo entrada–processamento–saída | §1 e §2 | fluxo desenhado no diário |
-| 3–4 | 2. Instruções executadas literalmente por outra equipe | §4 | lista de ambiguidades encontradas |
+| 3–4 | 2. Instruções executadas literalmente por um colega | §4 | lista de ambiguidades encontradas |
 | 5–7 | 3. Sequência com início, fim e paridade: linguagem natural, refinamentos, Portugol | §5 (e §4) | Portugol e três testes de mesa |
 | 8 | 4. Compilação × interpretação; fechamento | §3 | texto de até 150 palavras e reflexão |
 
@@ -61,7 +61,7 @@ Material: [Material 0](../materiais/00-pensamento-algoritmico.md).
 - [ ] sei dizer a diferença entre compilar e interpretar;
 - [ ] leio um trecho em Portugol e prevejo o resultado.
 
-**Sinais de alerta:** se o algoritmo só funciona no caso feliz, refaça os testes de mesa com intervalo vazio e limite exato. Se outra equipe não consegue executar suas instruções à risca, releia a lista de propriedades do §4.
+**Sinais de alerta:** se o algoritmo só funciona no caso feliz, refaça os testes de mesa com intervalo vazio e limite exato. Se um colega não consegue executar suas instruções à risca, releia a lista de propriedades do §4.
 
 <a id="projeto-1"></a>
 
@@ -228,9 +228,9 @@ Material: [Material 7](../materiais/07-registros-integrador.md).
 - [ ] define a situação para todos os limites de nota e frequência;
 - [ ] separa interface, regras e operações da coleção;
 - [ ] o roteiro de teste do menu foi executado e conferido;
-- [ ] todos os integrantes demonstram qualquer parte sorteada.
+- [ ] você demonstra qualquer parte sorteada.
 
-**Sinais de alerta:** funções de regras com `printf`/`scanf` (§3); cada integrante implementando uma função diferente da que o outro espera (falta de contrato, §6).
+**Sinais de alerta:** funções de regras com `printf`/`scanf` (§3); função implementada diferente do que o resto do programa espera (falta de contrato, §6).
 
 ## Mapa de dependências
 
@@ -268,7 +268,7 @@ Sugestão para priorizar quando faltar tempo (a decisão é do professor):
 
 ## Acompanhamento
 
-Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no repositório da equipe (por exemplo, em `EQUIPE.md`):
+Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no seu repositório:
 
 | Projeto | Aulas | Entregue em | Tag (`projeto-0N`) | Feedback incorporado? | Autoteste do material |
 |---|---|---|---|---|---|
@@ -281,4 +281,4 @@ Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integ
 | 6 | 107–122 | | | | /5 |
 | 7 | 123–144 | | | | /5 |
 
-A última coluna é da equipe, por conferência rápida; o registro item a item é individual, no [caderno de estudos](entrega.md#caderno-de-estudos-individual) de cada integrante.
+A última coluna é conferência rápida; o registro item a item fica no [caderno de estudos](entrega.md#caderno-de-estudos-individual).

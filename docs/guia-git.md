@@ -1,6 +1,6 @@
 # Roteiro de git para os estudantes
 
-O git guarda o histórico do trabalho da equipe e é a forma de entregar os projetos. Este roteiro cobre o uso do dia a dia. A organização das pastas, o que entregar e o ritmo de commits estão no [guia de entrega](entrega.md).
+O git guarda o histórico do seu trabalho e é a forma de entregar os projetos. Este roteiro cobre o uso do dia a dia. A organização das pastas, o que entregar e o ritmo de commits estão no [guia de entrega](entrega.md).
 
 Você não precisa decorar nada: volte a esta página quando travar. A tabela de [quando algo dá errado](#quando-algo-da-errado) resolve a maior parte dos casos.
 
@@ -60,16 +60,16 @@ ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 
 No Linux, `ssh-add ~/.ssh/id_ed25519`. A chave fica carregada até você reiniciar; o erro `Permission denied (publickey)` quase sempre significa que ela saiu do agente e precisa ser carregada de novo.
 
-## 3. Clonar o repositório da equipe
+## 3. Clonar o seu repositório
 
-O professor cria o repositório da equipe e convida cada integrante; **aceite o convite** antes de tentar clonar, conforme o [guia de entrega](entrega.md#preparação-uma-vez-por-equipe). Depois, cada um clona:
+O professor cria o seu repositório e convida você; **aceite o convite** antes de tentar clonar, conforme o [guia de entrega](entrega.md#preparação-uma-vez). Depois:
 
 ```bash
-git clone https://github.com/IFG-RSS/atp-2026-<equipe>.git
-cd atp-2026-<equipe>
+git clone https://github.com/IFG-RSS/atp-2026-<seu-nome>.git
+cd atp-2026-<seu-nome>
 ```
 
-Quem escolheu SSH usa `git@github.com:IFG-RSS/atp-2026-<equipe>.git`.
+Quem escolheu SSH usa `git@github.com:IFG-RSS/atp-2026-<seu-nome>.git`.
 
 Registre o repositório da disciplina como `upstream`, para receber correções e enunciados novos:
 
@@ -83,7 +83,7 @@ git remote -v
 Sempre na mesma ordem. São cinco passos.
 
 ```bash
-# 1. traga o que a equipe já fez
+# 1. traga o que já está no GitHub
 git pull
 
 # 2. edite, compile e teste
@@ -100,7 +100,7 @@ git commit -m "Adiciona cálculo de troco"
 git push
 ```
 
-**Comece sempre pelo `git pull`.** Pular esse passo é a causa mais comum de conflito.
+**Comece sempre pelo `git pull`.** Ele traz o que você enviou de outro computador e o que veio do `upstream`; pular esse passo é a causa mais comum de conflito.
 
 **`git status` antes de `git add`.** Ele mostra o que você está a ponto de enviar e evita commitar executável ou arquivo temporário. Para ver as linhas que mudaram, `git diff`.
 
@@ -156,8 +156,8 @@ Se o merge parar com conflito, veja [conflitos](#conflitos).
 
 | Mensagem ou situação | O que significa | O que fazer |
 |---|---|---|
-| `Updates were rejected because the remote contains work that you do not have locally` | alguém da equipe enviou algo antes de você | `git pull`, resolva o que aparecer, `git push` |
-| `CONFLICT (content): Merge conflict in ...` | duas pessoas mudaram as mesmas linhas | veja [conflitos](#conflitos) abaixo |
+| `Updates were rejected because the remote contains work that you do not have locally` | o GitHub tem commits que você não tem, em geral enviados de outro computador | `git pull`, resolva o que aparecer, `git push` |
+| `CONFLICT (content): Merge conflict in ...` | as mesmas linhas mudaram em dois lugares | veja [conflitos](#conflitos) abaixo |
 | `Permission denied (publickey)` | a chave SSH não está carregada no agente | `ssh-add ~/.ssh/id_ed25519` (ou use HTTPS) |
 | `Authentication failed` no HTTPS | token errado, vencido ou revogado | gere outro token, ou `gh auth login` |
 | `fatal: not a git repository` | você está fora da pasta do projeto | `cd` até a pasta clonada |
@@ -168,7 +168,7 @@ Se o merge parar com conflito, veja [conflitos](#conflitos).
 | commitei errado e ainda não dei push | refaz o último commit | `git reset --soft HEAD~1`, ajuste e commite de novo |
 | não sei o que está acontecendo | — | `git status` explica a situação e sugere o próximo comando |
 
-Dois comandos para evitar: `git push --force` e `git reset --hard`. Os dois apagam trabalho, seu ou da equipe, sem aviso e sem volta. Se achar que precisa de um deles, chame o professor.
+Dois comandos para evitar: `git push --force` e `git reset --hard`. Os dois apagam trabalho sem aviso e sem volta. Se achar que precisa de um deles, chame o professor.
 
 ### Conflitos
 
@@ -189,14 +189,14 @@ git add caminho/do/arquivo
 git commit
 ```
 
-Confira que o programa ainda compila antes de dar push. Para evitar conflitos: `git pull` no começo de cada sessão, commits pequenos, e combinem na equipe quem mexe em qual arquivo.
+Confira que o programa ainda compila antes de dar push. Trabalhando sozinho, o conflito aparece quando você edita de dois computadores sem dar `push` no primeiro, ou ao trazer material novo do `upstream`. Para evitá-lo: `git pull` no começo de cada sessão e `git push` no fim.
 
 ## 8. Resumo
 
 | Comando | Para que serve |
 |---|---|
-| `git clone <url>` | baixar o repositório da equipe pela primeira vez |
-| `git pull` | trazer o que a equipe fez |
+| `git clone <url>` | baixar o seu repositório pela primeira vez |
+| `git pull` | trazer o que está no GitHub |
 | `git status` | ver o que mudou e o que será commitado |
 | `git diff` | ver as linhas que mudaram |
 | `git add <arquivo>` | marcar o arquivo para o próximo commit |

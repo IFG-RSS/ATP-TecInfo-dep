@@ -9,14 +9,16 @@
 5. **Validar:** confrontar o programa com exemplos, limites e critérios de aceitação.
 6. **Refletir:** explicar decisões, dificuldades, feedback incorporado e próximo passo.
 
-## Papéis em equipes de 2 a 4
+## Quatro posturas em cada incremento
 
-- facilitador: mantém o foco e distribui a fala;
-- analista: explicita requisitos e casos de teste;
-- implementador: conduz a codificação compartilhada;
-- verificador: procura contraexemplos e registra evidências.
+Trabalhando sozinho, você assume as quatro em sequência. Vale nomear qual está exercendo:
 
-Os papéis rodam a cada incremento. Todo integrante precisa conseguir explicar o programa completo.
+- analista: explicita requisitos e casos de teste, antes de codificar;
+- implementador: escreve o código;
+- verificador: procura contraexemplos contra o próprio programa e registra evidências;
+- relator: explica as decisões no `diario.md`.
+
+A postura mais fácil de pular é a de verificador: quem acabou de escrever o código tende a testar só o caminho que imaginou. Trocar programas com um colega traz o contraexemplo que você não procuraria.
 
 ## Artefatos obrigatórios
 
@@ -30,6 +32,6 @@ Organização das pastas, ritmo de commits e prazos estão no [guia de entrega](
 
 ## Mediação docente
 
-Perguntas produtivas: “qual é o estado do programa neste ponto?”, “qual entrada derruba essa hipótese?”, “essas condições se sobrepõem?”, “o que se repete?” e “qual parte pode receber um nome e virar função?”. Use miniaulas quando a mesma necessidade aparecer em várias equipes.
+Perguntas produtivas: “qual é o estado do programa neste ponto?”, “qual entrada derruba essa hipótese?”, “essas condições se sobrepõem?”, “o que se repete?” e “qual parte pode receber um nome e virar função?”. Use miniaulas quando a mesma necessidade aparecer em vários estudantes.
 
 Ferramentas e IA podem explicar erros, sugerir testes ou revisar estilo. O estudante deve declarar o uso, verificar a resposta e explicar cada linha entregue.

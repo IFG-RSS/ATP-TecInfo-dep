@@ -26,6 +26,6 @@ O salário de referência é uma entrada para que o exercício não dependa de v
 
 ## Desafio inspirado em Farrer 1.12.4
 
-Classifique a margem de um produto em três faixas definidas pela equipe. Compare a estrutura dessa decisão com a triagem e explique quando condições independentes seriam incorretas.
+Classifique a margem de um produto em três faixas definidas por você. Compare a estrutura dessa decisão com a triagem e explique quando condições independentes seriam incorretas.
 
 **Entrega:** tabela de decisão, Portugol, `triagem.c`, matriz de testes e parecer de equidade sobre as regras fornecidas.

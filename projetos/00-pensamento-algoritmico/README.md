@@ -11,7 +11,7 @@ A escola precisa ensinar uma pessoa recém-chegada a usar o laboratório e prepa
 ## Missões
 
 1. Classifique exemplos do cotidiano como dado, informação, conhecimento, hardware ou software e desenhe o fluxo entrada–processamento–saída.
-2. Escreva instruções para uma tarefa cotidiana; outra equipe deve executá-las literalmente e registrar ambiguidades.
+2. Escreva instruções para uma tarefa cotidiana; um colega deve executá-las literalmente e registrar ambiguidades.
 3. Adapte o problema das sequências pares e ímpares de Farrer: receba início, fim e paridade e gere uma sequência finita. Primeiro use linguagem natural; depois, refinamentos sucessivos e Portugol.
 4. Simule compilação e interpretação com cartões de comandos e explique a diferença em até 150 palavras.
 

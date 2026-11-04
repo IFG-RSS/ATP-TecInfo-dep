@@ -1,25 +1,23 @@
 # Guia de entrega
 
-Cada equipe trabalha em um **repositório próprio** na organização [IFG-RSS](https://github.com/IFG-RSS), criado pelo professor. Este repositório contém apenas enunciados e material de apoio; o trabalho da equipe fica no repositório da equipe.
+Cada estudante trabalha em um **repositório próprio** na organização [IFG-RSS](https://github.com/IFG-RSS), criado pelo professor. Este repositório contém apenas enunciados e material de apoio; o seu trabalho fica no seu repositório.
 
-## Preparação (uma vez por equipe)
+## Preparação (uma vez)
 
-Informe ao professor o seu **usuário GitHub** pelo canal indicado por ele. O professor cria o repositório da equipe e convida cada integrante como colaborador.
+Informe ao professor o seu **usuário GitHub** pelo canal indicado por ele. O professor cria o seu repositório e convida você como colaborador.
 
-1. Aceite o convite do GitHub, pelo e-mail recebido ou em `https://github.com/IFG-RSS/atp-2026-<equipe>/invitations`. Sem aceitar, você não consegue dar `push`.
-2. Clone o repositório da equipe e registre **este** repositório como `upstream`, para receber enunciados corrigidos e material novo:
+1. Aceite o convite do GitHub, pelo e-mail recebido ou em `https://github.com/IFG-RSS/atp-2026-<seu-nome>/invitations`. Sem aceitar, você não consegue dar `push`.
+2. Clone o seu repositório e registre **este** repositório como `upstream`, para receber enunciados corrigidos e material novo:
 
    ```bash
-   git clone https://github.com/IFG-RSS/atp-2026-<equipe>.git
-   cd atp-2026-<equipe>
+   git clone https://github.com/IFG-RSS/atp-2026-<seu-nome>.git
+   cd atp-2026-<seu-nome>
    git remote add upstream https://github.com/IFG-RSS/ATP-TecInfo-dep.git
    ```
 
-   Quem preferir SSH troca as URLs por `git@github.com:IFG-RSS/atp-2026-<equipe>.git` e `git@github.com:IFG-RSS/ATP-TecInfo-dep.git`. O [roteiro de git](guia-git.md) explica como se identificar, autenticar e resolver os erros mais comuns.
+   Quem preferir SSH troca as URLs por `git@github.com:IFG-RSS/atp-2026-<seu-nome>.git` e `git@github.com:IFG-RSS/ATP-TecInfo-dep.git`. O [roteiro de git](guia-git.md) explica como se identificar, autenticar e resolver os erros mais comuns.
 
-3. Crie `EQUIPE.md` na raiz a partir do [modelo](../modelos/equipe.md).
-
-O repositório da equipe é privado, mas o histórico do git é permanente e o repositório pode ser aberto, arquivado ou compartilhado depois. Não inclua matrícula, e-mail, telefone ou qualquer dado pessoal além do nome.
+O seu repositório é privado, mas o histórico do git é permanente e o repositório pode ser aberto, arquivado ou compartilhado depois. Não inclua matrícula, e-mail, telefone ou qualquer dado pessoal além do nome.
 
 ## Organização dos arquivos
 
@@ -51,7 +49,7 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion projetos/04-funcoes/ferrament
 
 ## Caderno de estudos (individual)
 
-As entregas de projeto são da equipe; os **Autotestes dos materiais são individuais**. Cada integrante mantém o seu caderno no repositório da equipe:
+Além do código dos projetos, você mantém no seu repositório o **caderno dos Autotestes** dos materiais:
 
 ```text
 estudos/
@@ -60,7 +58,7 @@ estudos/
     └── m5-a6.c
 ```
 
-Um arquivo por pessoa evita conflito de merge quando a turma trabalha na mesma aula. O nome do arquivo é o **usuário GitHub**, nunca nome completo ou matrícula. A correspondência entre usuário e estudante fica com o professor, fora do repositório.
+O arquivo leva o seu **usuário GitHub** no nome, nunca nome completo ou matrícula: é assim que o professor localiza o caderno. A correspondência entre usuário e estudante fica com o professor, fora do repositório.
 
 São 41 itens, somando os oito materiais. Cada um pede a resposta com as suas palavras, um exemplo próprio e, quando o item pede um programa, o arquivo e a saída obtida:
 
@@ -97,16 +95,15 @@ sh ferramentas/conferir-estudos.sh estudos/<usuario-github>.md
 
 - ao menos um commit ao fim de cada incremento;
 - mensagens curtas que digam o que mudou: "Adiciona cálculo de troco", "Trata n = 0 na média";
-- todos os integrantes aparecem no histórico;
 - `git pull` antes de começar e `git push` ao terminar cada sessão.
 
 ## Entrega de um projeto
 
-A entrega é o estado do repositório da equipe no prazo. Antes do prazo, confira:
+A entrega é o estado do seu repositório no prazo. Antes do prazo, confira:
 
 1. o programa compila sem avisos com as opções do curso;
 2. `diario.md` está completo, com casos de teste (saída esperada e obtida) e retrospectiva;
-3. cada integrante marcou e preencheu, no seu caderno em `estudos/`, os itens do Autoteste do material correspondente;
+3. você marcou e preencheu, no seu caderno em `estudos/`, os itens do Autoteste do material correspondente;
 4. o uso de ferramentas e IA está declarado no diário;
 5. o último commit está no GitHub;
 6. opcional: marque a versão entregue com `git tag projeto-01` e `git push --tags`.
@@ -115,7 +112,7 @@ Correções após feedback vão em novos commits, com o registro pedido na [aval
 
 ## Atualizações do enunciado
 
-Quando este repositório mudar, traga as alterações para o da equipe:
+Quando este repositório mudar, traga as alterações para o seu:
 
 ```bash
 git fetch upstream
@@ -123,4 +120,4 @@ git merge upstream/main
 git push
 ```
 
-Como as pastas dos projetos e a pasta `estudos/` só recebem arquivos novos da equipe, o merge entra sem conflito com os enunciados.
+Como as pastas dos projetos e a pasta `estudos/` só recebem arquivos novos seus, o merge entra sem conflito com os enunciados.

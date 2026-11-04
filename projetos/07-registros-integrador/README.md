@@ -59,7 +59,7 @@ Persistência em arquivo é uma extensão, não um requisito. O núcleo obrigat�
 - define situação para todos os limites de nota e frequência;
 - separa interface, regras e operações da coleção;
 - possui testes de unidade das regras e roteiro de teste do menu;
-- todos os integrantes demonstram uma parte sorteada.
+- você demonstra uma parte sorteada.
 
 ## Extensões
 

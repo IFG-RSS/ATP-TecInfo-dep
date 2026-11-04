@@ -2,7 +2,7 @@
 
 Apoia o [Projeto 5](../projetos/05-vetores-e-strings/README.md) (aulas 85–106 do [guia de avanço](../docs/guia-de-avanco.md#projeto-5)). Anterior: [Material 4](04-funcoes.md). Próximo: [Material 6](06-matrizes.md).
 
-Os exemplos usam gols de um campeonato, estoque de produtos e frases, e não notas e matrículas. Os nomes das funções também diferem dos pedidos no projeto: a adaptação é da equipe.
+Os exemplos usam gols de um campeonato, estoque de produtos e frases, e não notas e matrículas. Os nomes das funções também diferem dos pedidos no projeto: a adaptação é sua.
 
 ## Ao final você deve conseguir
 

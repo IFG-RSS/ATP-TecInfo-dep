@@ -1,22 +1,22 @@
 # Preparar a turma (professor)
 
-Este documento é do professor. Ele descreve como os estudantes passam a ter um repositório de equipe e acesso de escrita a ele. Os estudantes usam o [guia de entrega](entrega.md) e o [roteiro de git](guia-git.md).
+Este documento é do professor. Ele descreve como cada estudante passa a ter um repositório próprio e acesso de escrita a ele. Os estudantes usam o [guia de entrega](entrega.md) e o [roteiro de git](guia-git.md).
 
 > O **GitHub Classroom foi descontinuado em 28 de agosto de 2026**: site, APIs e serviços relacionados foram decomissionados, e os *rosters* integrados por LTI são apagados conforme a política de retenção do GitHub. Contas, repositórios e organizações criados para uso com o Classroom não foram afetados. O fluxo abaixo não depende dele.
 
 ## Modelo
 
-Um repositório por equipe, **dentro da organização** [IFG-RSS](https://github.com/IFG-RSS), criado pelo professor. Os estudantes entram como colaboradores com permissão de escrita.
+Um repositório por estudante, **dentro da organização** [IFG-RSS](https://github.com/IFG-RSS), criado pelo professor. O estudante entra como colaborador com permissão de escrita. Para trabalho em equipe, basta pôr vários usuários no mesmo repositório (seção 3).
 
 | | Repositório na organização (adotado) | Fork na conta do estudante |
 |---|---|---|
 | Dono | o professor | um estudante |
-| Se o estudante sair ou apagar | nada se perde | a equipe perde o trabalho e o professor perde o acesso |
+| Se o estudante sair ou apagar | nada se perde | o trabalho se perde e o professor perde o acesso |
 | Acesso do professor | garantido, administrativo | nenhum, salvo convite |
 | Visibilidade | escolha do professor | pública, como todo fork de repositório público |
-| Permissões | por equipe | escrita para todos, sem níveis |
+| Permissões | por repositório | escrita para todos, sem níveis |
 
-O repositório de cada equipe recebe **o histórico deste repositório**, e não uma cópia sem passado. Isso importa: com o histórico compartilhado, `git merge upstream/main` é avanço rápido na equipe. Repositório gerado a partir de *template* exigiria `--allow-unrelated-histories`, armadilha desnecessária para quem está aprendendo git.
+Cada repositório recebe **o histórico deste repositório**, e não uma cópia sem passado. Isso importa: com o histórico compartilhado, `git merge upstream/main` é avanço rápido na máquina do estudante. Repositório gerado a partir de *template* exigiria `--allow-unrelated-histories`, armadilha desnecessária para quem está aprendendo git.
 
 ## 1. Coletar os usuários GitHub
 
@@ -28,57 +28,69 @@ Quem não tem conta cria uma em [github.com/signup](https://github.com/signup). 
 
 A nota é lançada por estudante, mas o repositório é indexado por usuário GitHub. A tabela que liga um ao outro contém dado pessoal e **fica fora do git**:
 
-| Matrícula | Nome | Usuário GitHub | Equipe |
+| Matrícula | Nome | Usuário GitHub | Repositório |
 |---|---|---|---|
 
-Guarde-a em planilha institucional ou em repositório privado seu. Não a coloque aqui, nem em `EQUIPE.md`, nem no caderno de estudos: os repositórios da equipe podem ser abertos a outras turmas e este é público.
+Guarde-a em planilha institucional ou em repositório privado seu. Não a coloque aqui nem no caderno de estudos: o histórico do git é permanente e os repositórios podem ser abertos ou arquivados depois.
 
 Sem essa tabela, `make estudos` mostra `usuario-github 41/41` e não há como saber de quem é a nota.
 
 ## 3. Criar os repositórios e adicionar os estudantes
 
-Monte um arquivo de equipes **fora deste repositório**, uma linha por equipe, com o nome da equipe seguido dos usuários GitHub:
+Monte um arquivo **fora deste repositório**, uma linha por repositório: um rótulo, que vira o sufixo do nome, seguido dos usuários GitHub que terão escrita nele. Um usuário por linha dá um repositório individual:
 
 ```text
-equipe-01 ana-souza bruno-lima carla-dias
-equipe-02 diego-rocha elisa-matos
+ana-clara  aninha1910p
+fernanda   fnicollyzago2019-glitch
+```
+
+Vários usuários na mesma linha dão um repositório compartilhado:
+
+```text
+equipe-01  ana-souza bruno-lima carla-dias
 ```
 
 Depois:
 
 ```bash
-ferramentas/criar-repos-equipes.sh ~/turmas/2026-equipes.txt           # simulação
-ferramentas/criar-repos-equipes.sh --executar ~/turmas/2026-equipes.txt
+ferramentas/criar-repos-equipes.sh ~/turmas/2026-estudantes.txt           # simulação
+ferramentas/criar-repos-equipes.sh --executar ~/turmas/2026-estudantes.txt
 ```
 
-Sem `--executar` o script apenas mostra o que faria. Com `--executar` ele, para cada equipe: cria `atp-2026-<equipe>` privado na organização, envia o histórico deste repositório e convida cada usuário como colaborador com permissão de escrita. O script exige o [GitHub CLI](https://cli.github.com) autenticado (`gh auth status`) e é ferramenta do professor — os estudantes não precisam dele.
+Sem `--executar` o script apenas mostra o que faria, e falha se o arquivo tiver rótulo inválido ou linha sem usuário. Com `--executar` ele, para cada linha: cria `atp-2026-<rótulo>` privado na organização, envia o histórico deste repositório e convida cada usuário como colaborador com permissão de escrita. O script exige o [GitHub CLI](https://cli.github.com) autenticado (`gh auth status`) e é ferramenta do professor — os estudantes não precisam dele.
 
-Cada convite precisa ser **aceito** pelo estudante, em `https://github.com/IFG-RSS/atp-2026-<equipe>/invitations` ou pelo e-mail do GitHub. Confira os pendentes:
+Antes de executar, confirme que cada usuário existe: um nome digitado errado convida um desconhecido, com permissão de escrita.
 
 ```bash
-gh api repos/IFG-RSS/atp-2026-equipe-01/invitations --jq '.[] | .invitee.login'
+gh api users/<usuario> --jq '.login + " | " + (.name // "sem nome")'
+```
+
+Cada convite precisa ser **aceito** pelo estudante, em `https://github.com/IFG-RSS/atp-2026-<rótulo>/invitations` ou pelo e-mail do GitHub. Confira os pendentes:
+
+```bash
+gh api repos/IFG-RSS/atp-2026-ana-clara/invitations --jq '.[] | .invitee.login'
 ```
 
 Pela interface, o mesmo é **Settings → Collaborators and teams → Add people** em cada repositório.
 
-## 4. Informar as equipes
+## 4. Informar os estudantes
 
-Envie a cada equipe a URL do seu repositório e aponte o [guia de entrega](entrega.md) e o [roteiro de git](guia-git.md). O `upstream` já está documentado lá apontando para este repositório.
+Envie a cada um a URL do seu repositório e aponte o [guia de entrega](entrega.md) e o [roteiro de git](guia-git.md). O `upstream` já está documentado lá apontando para este repositório.
 
 ## Durante o curso
 
-**Publicar correção de enunciado ou material novo:** commit aqui e `git push`. As equipes recebem com `git fetch upstream && git merge upstream/main`, que avança sem conflito porque as pastas dos projetos e `estudos/` só recebem arquivos novos delas.
+**Publicar correção de enunciado ou material novo:** commit aqui e `git push`. Os estudantes recebem com `git fetch upstream && git merge upstream/main`, que avança sem conflito porque as pastas dos projetos e `estudos/` só recebem arquivos novos deles.
 
-**Conferir os cadernos de uma equipe:**
+**Conferir o caderno de um estudante:**
 
 ```bash
-git clone git@github.com:IFG-RSS/atp-2026-equipe-01.git /tmp/equipe-01
-cd /tmp/equipe-01 && make estudos
+git clone git@github.com:IFG-RSS/atp-2026-ana-clara.git /tmp/ana-clara
+cd /tmp/ana-clara && make estudos
 git log --follow --format='%ad %an %s' --date=short -- estudos/<usuario>.md
 ```
 
 **Estudante que troca de conta GitHub:** adicione a conta nova como colaboradora, atualize a tabela da seção 2 e renomeie o arquivo do caderno em `estudos/` em um commit que diga o motivo. Os commits antigos continuam com o autor antigo; é a tabela que preserva o vínculo.
 
-**Estudante que entra depois:** basta adicioná-lo ao repositório da equipe e à tabela.
+**Estudante que entra depois:** acrescente uma linha ao arquivo da seção 3 e rode o script de novo; repositórios que já existem não são recriados.
 
 **Ao fim do semestre:** arquive os repositórios (**Settings → Archive this repository**) em vez de apagá-los. Ficam somente para leitura e preservam a evidência de avaliação.

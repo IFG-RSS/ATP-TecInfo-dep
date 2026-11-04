@@ -10,7 +10,7 @@ O exemplo integrador é uma **biblioteca escolar** (livros e empréstimos), e n�
 - passar registros a funções por valor ou por endereço, sabendo quando usar cada um;
 - separar um programa em **interface**, **regras** e **operações sobre a coleção**, em módulos `.h`/`.c`;
 - testar as regras sem interação e criar um **roteiro de teste** para o menu;
-- planejar, integrar e apresentar o sistema, com todos os integrantes capazes de explicar qualquer parte.
+- planejar, integrar e apresentar o sistema, sendo capaz de explicar qualquer parte.
 
 ## 1. Registros (`struct`)
 
@@ -718,11 +718,11 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion \
 - [ ] as duas fronteiras da coleção (limite de 100 cadastros e matrícula duplicada) foram testadas;
 - [ ] nenhuma função de regras ou de coleção imprime ou lê dados;
 - [ ] não há variáveis globais;
-- [ ] todos os integrantes aparecem no histórico do `git` e explicam qualquer módulo.
+- [ ] o histórico do `git` mostra trabalho distribuído ao longo das aulas e você explica qualquer módulo.
 
 **Manual curto** (uma página no `diario.md` ou em arquivo próprio): o que o sistema faz; como compilar e executar; o menu e cada opção; o que acontece nos casos de erro; limites conhecidos.
 
-**Apresentação de 8 minutos** (sugestão): problema e público (1 min); arquitetura e responsabilidades de cada módulo (1,5 min); demonstração do roteiro no menu (3 min); testes e um defeito que ensinou algo (1,5 min); o que fariam a seguir (1 min). Como cada integrante demonstra uma parte **sorteada**, todos precisam entender o programa inteiro.
+**Apresentação de 8 minutos** (sugestão): problema e público (1 min); arquitetura e responsabilidades de cada módulo (1,5 min); demonstração do roteiro no menu (3 min); testes e um defeito que ensinou algo (1,5 min); o que faria a seguir (1 min). Como a parte demonstrada é **sorteada**, você precisa entender o programa inteiro.
 
 ## Erros comuns
 

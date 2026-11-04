@@ -1,7 +1,5 @@
 # Diário do problema
 
-## Equipe e papéis
-
 ## O que sabemos
 
 ## O que precisamos saber
@@ -26,4 +24,4 @@
 
 - O que mudou entre a primeira hipótese e a solução?
 - Qual defeito ensinou mais?
-- O que cada integrante consegue explicar?
+- O que você consegue explicar sem consultar o material?

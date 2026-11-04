@@ -2,7 +2,7 @@
 
 Apoia o [Projeto 0](../projetos/00-pensamento-algoritmico/README.md) (aulas 1–8 do [guia de avanço](../docs/guia-de-avanco.md#projeto-0)). Próximo: [Material 1](01-sequencia-e-expressoes.md).
 
-Os exemplos deste material usam problemas **diferentes** dos enunciados. O objetivo é mostrar a técnica; adaptá-la ao problema do projeto é tarefa da equipe.
+Os exemplos deste material usam problemas **diferentes** dos enunciados. O objetivo é mostrar a técnica; adaptá-la ao problema do projeto é tarefa sua.
 
 ## Ao final você deve conseguir
 
@@ -291,7 +291,7 @@ Entrada invalida: m deve ser maior que zero.
 | Missão do projeto | Onde estudar |
 |---|---|
 | 1. Classificar exemplos e desenhar o fluxo | seções 1 e 2 |
-| 2. Instruções executadas literalmente por outra equipe | seção 4 (lista de propriedades e exemplo do macarrão) |
+| 2. Instruções executadas literalmente por um colega | seção 4 (lista de propriedades e exemplo do macarrão) |
 | 3. Sequência com início, fim e paridade | seção 5 (refinamentos, Portugol, teste de mesa) |
 | 4. Compilação × interpretação em até 150 palavras | seção 3 |
 
@@ -301,6 +301,6 @@ Critérios de aceitação do projeto → onde conferir: **estado inicial e térm
 
 - Representar o mesmo algoritmo como **fluxograma**: oval para início/fim, retângulo para processamento, losango para decisão e paralelogramo para entrada/saída.
 - Trocar o algoritmo da seção 5 por uma versão que use `para` e comparar as duas.
-- Fazer um teste de mesa de um algoritmo de outra equipe e registrar as ambiguidades encontradas.
+- Fazer um teste de mesa do algoritmo de um colega e registrar as ambiguidades encontradas.
 
 Próximo: [Material 1 — Sequência e expressões](01-sequencia-e-expressoes.md).

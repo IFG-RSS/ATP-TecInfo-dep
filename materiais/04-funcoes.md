@@ -2,7 +2,7 @@
 
 Apoia o [Projeto 4](../projetos/04-funcoes/README.md) (aulas 69–84 do [guia de avanço](../docs/guia-de-avanco.md#projeto-4)). Anterior: [Material 3](03-repeticoes.md). Próximo: [Material 5](05-vetores-e-strings.md).
 
-Os exemplos usam geometria, calendário e conta de dígitos, e não a API pedida no projeto. Escreva as suas funções a partir dos contratos que a equipe definir.
+Os exemplos usam geometria, calendário e conta de dígitos, e não a API pedida no projeto. Escreva as suas funções a partir dos contratos que você definir.
 
 ## Ao final você deve conseguir
 
@@ -472,9 +472,9 @@ falha: falha.c:9: main: Assertion `dobro(4) == 8' failed.
 
 **API mínima:**
 
-- `esta_no_intervalo` e `percentual` pedem **decisões de contrato** que só a equipe pode tomar: o que fazer com limites invertidos e com `total = 0`? Escreva a decisão no `.h` e teste-a (seção 2).
+- `esta_no_intervalo` e `percentual` pedem **decisões de contrato** que só você pode tomar: o que fazer com limites invertidos e com `total = 0`? Escreva a decisão no `.h` e teste-a (seção 2).
 - `media3` e `maximo3` são, na estrutura, iguais a `maior_de_dois` e a `limitar`: compare e teste as fronteiras (seção 6).
-- `digito_verificador` precisa **extrair dígitos**: veja `soma_digitos` na seção 5 (`% 10` e `/ 10`). As **regras** do dígito (pesos, módulo, resultado) são da equipe: defina-as no contrato antes de implementar.
+- `digito_verificador` precisa **extrair dígitos**: veja `soma_digitos` na seção 5 (`% 10` e `/ 10`). As **regras** do dígito (pesos, módulo, resultado) são suas: defina-as no contrato antes de implementar.
 
 **Critérios de aceitação:** "`main` coordena o fluxo" → seção 4; "sem variáveis globais" → seção 3; "testes rodam sem entrada interativa" → seções 2 e 6.
 
