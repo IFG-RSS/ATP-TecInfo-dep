@@ -45,6 +45,50 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion projetos/04-funcoes/ferrament
 ./build/testes_ferramentas
 ```
 
+## Caderno de estudos (individual)
+
+As entregas de projeto são da equipe; os **Autotestes dos materiais são individuais**. Cada integrante mantém o seu caderno no mesmo fork:
+
+```text
+estudos/
+├── <usuario-github>.md       caderno copiado de modelos/caderno.md
+└── <usuario-github>/         programas pedidos pelos itens
+    └── m5-a6.c
+```
+
+Um arquivo por pessoa evita conflito de merge quando a turma trabalha na mesma aula. O nome do arquivo é o **usuário GitHub**, nunca nome completo ou matrícula: o fork é público.
+
+São 41 itens, somando os oito materiais. Cada um pede a resposta com as suas palavras, um exemplo próprio e, quando o item pede um programa, o arquivo e a saída obtida:
+
+```markdown
+### A5.6 — escrever `contar_pares`
+
+- **Resposta:** percorro o vetor e conto os elementos cujo resto na divisão por 2 é zero.
+- **Exemplo próprio:** em `{7, 2, 9, 4}` a função devolve `2`.
+- **Arquivo:** `estudos/<usuario-github>/m5-a6.c`
+- **Saída obtida:** `pares: 2`
+```
+
+As respostas prontas dos materiais ficam nos blocos **Respostas**, para você conferir depois de responder. Copiá-las não cumpre o item: o que se registra é a sua formulação e o seu exemplo.
+
+Faça um commit a cada estudo, com a sua própria conta. O histórico do arquivo é a evidência de que o trabalho foi distribuído ao longo das aulas:
+
+```bash
+git log --follow --format='%ad %an %s' --date=short -- estudos/<usuario-github>.md
+```
+
+Para conferir a contagem por material e compilar os programas citados:
+
+```bash
+make estudos
+```
+
+O alvo lê todos os cadernos em `estudos/`, conta os itens marcados e compila cada programa citado com as opções do curso (usando `-c`, para aceitar trechos sem `main`). Caderno incompleto não é erro: aparece como progresso na tabela. Programa citado que falta, não compila ou compila com avisos é erro. Para conferir um caderno só:
+
+```bash
+sh ferramentas/conferir-estudos.sh estudos/<usuario-github>.md
+```
+
 ## Ritmo de commits
 
 - ao menos um commit ao fim de cada incremento;
@@ -58,9 +102,10 @@ A entrega é o estado do fork no prazo. Antes do prazo, confira:
 
 1. o programa compila sem avisos com as opções do curso;
 2. `diario.md` está completo, com casos de teste (saída esperada e obtida) e retrospectiva;
-3. o uso de ferramentas e IA está declarado no diário;
-4. o último commit está no GitHub;
-5. opcional: marque a versão entregue com `git tag projeto-01` e `git push --tags`.
+3. cada integrante marcou e preencheu, no seu caderno em `estudos/`, os itens do Autoteste do material correspondente;
+4. o uso de ferramentas e IA está declarado no diário;
+5. o último commit está no GitHub;
+6. opcional: marque a versão entregue com `git tag projeto-01` e `git push --tags`.
 
 Correções após feedback vão em novos commits, com o registro pedido na [avaliação](avaliacao.md): defeito, causa, correção e teste que comprova a mudança.
 
@@ -74,4 +119,4 @@ git merge upstream/main
 git push
 ```
 
-Ou use o botão **Sync fork** no GitHub. Como as pastas dos projetos só recebem arquivos novos da equipe, não há conflito com os enunciados.
+Ou use o botão **Sync fork** no GitHub. Como as pastas dos projetos e a pasta `estudos/` só recebem arquivos novos da equipe, não há conflito com os enunciados.

@@ -8,7 +8,7 @@ Este repositório usa duas licenças, conforme o tipo de arquivo:
    Texto completo: LICENSE-CC-BY-NC-SA-4.0
    Resumo em português: https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br
 
-2. Código-fonte (arquivos .c, .h e Makefile)
+2. Código-fonte (arquivos .c, .h, .sh e Makefile)
    Licença MIT.
    Texto completo: LICENSE-MIT
 

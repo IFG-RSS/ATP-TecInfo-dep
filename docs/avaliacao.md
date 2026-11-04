@@ -9,6 +9,18 @@
 | projeto integrador | 25% |
 | diário, revisão e retrospectivas | 10% |
 
+## Caderno de estudos
+
+Os 41 itens de Autoteste dos materiais são registrados no caderno individual (`estudos/<usuario-github>.md`, veja o [guia de entrega](entrega.md#caderno-de-estudos-individual)) e integram os 10 % de diário, revisão e retrospectivas. Conferência em três camadas:
+
+| Camada | O que verifica | Como |
+|---|---|---|
+| contagem | itens marcados por material e compilação dos programas citados | `make estudos` |
+| autoria e ritmo | quem registrou e quando, ao longo das aulas | `git log --follow -- estudos/<usuario-github>.md` |
+| compreensão | o estudante sustenta o que registrou | dois itens sorteados do material, explicados na entrega do projeto |
+
+As respostas dos Autotestes estão publicadas nos materiais; por isso o caderno sozinho não comprova aprendizagem. A terceira camada é a que decide, e alimenta a dimensão **comunicação** da rubrica.
+
 ## Rubrica comum (0 a 4)
 
 | Dimensão | 4 | 3 | 2 | 1 | 0 |

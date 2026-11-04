@@ -14,7 +14,7 @@ O projeto contém material PBL em Markdown, modelos em C17, oito projetos progre
 - Não adicione dependências, arquivos gerados ou configurações de ferramentas sem necessidade demonstrável.
 - Nunca inclua credenciais, tokens, segredos ou dados pessoais no repositório.
 - Enunciados inspirados em obras bibliográficas devem ser adaptações autorais com rastreabilidade; não copie longos trechos protegidos.
-- Textos em Markdown ficam sob CC BY-NC-SA 4.0 e código (`.c`, `.h`, `Makefile`) sob MIT; novos arquivos seguem essa divisão e não incorporam material com licença incompatível.
+- Textos em Markdown ficam sob CC BY-NC-SA 4.0 e código (`.c`, `.h`, `.sh`, `Makefile`) sob MIT; novos arquivos seguem essa divisão e não incorporam material com licença incompatível.
 - Exemplos em C devem ser compatíveis com C17 e acessíveis a estudantes iniciantes.
 - Os exemplos dos materiais usam contextos diferentes dos enunciados dos projetos, para ensinar a técnica sem entregar a solução; blocos de código completos devem compilar sem avisos com as opções do curso.
 
@@ -24,6 +24,12 @@ Execute a validação básica com:
 
 ```bash
 make check
+```
+
+Para conferir os cadernos de estudo individuais (contagem de itens de Autoteste por material e compilação dos programas citados):
+
+```bash
+make estudos
 ```
 
 Ao adicionar programas aos projetos, compile-os com `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`. Além disso:

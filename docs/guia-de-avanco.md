@@ -20,7 +20,7 @@ A distribuição das aulas por incremento é uma **sugestão**. Os totais por pr
 6. Execute os testes e registre resultado esperado e obtido.
 7. Faça um commit ao fim do incremento e preencha a retrospectiva.
 
-**Ao fim de cada projeto**, confira a lista **Posso avançar?**. Se algum item não estiver satisfeito, resolva antes de seguir: os projetos se apoiam uns nos outros (veja o [mapa de dependências](#mapa-de-dependências)).
+**Ao fim de cada projeto**, marque no seu [caderno de estudos](entrega.md#caderno-de-estudos-individual) os itens do Autoteste do material correspondente e confira a lista **Posso avançar?**. Se algum item não estiver satisfeito, resolva antes de seguir: os projetos se apoiam uns nos outros (veja o [mapa de dependências](#mapa-de-dependências)).
 
 **Ritmo de um bloco de 4 aulas** (do plano do curso): uma aula de lançamento e investigação; uma de oficina e planejamento; uma de implementação; uma de testes e revisão. Projetos maiores repetem esse ciclo por incremento.
 
@@ -270,13 +270,15 @@ Sugestão para priorizar quando faltar tempo (a decisão é do professor):
 
 Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no seu fork (por exemplo, em `EQUIPE.md`):
 
-| Projeto | Aulas | Entregue em | Tag (`projeto-0N`) | Feedback incorporado? |
-|---|---|---|---|---|
-| 0 | 1–8 | | | |
-| 1 | 9–26 | | | |
-| 2 | 27–44 | | | |
-| 3 | 45–68 | | | |
-| 4 | 69–84 | | | |
-| 5 | 85–106 | | | |
-| 6 | 107–122 | | | |
-| 7 | 123–144 | | | |
+| Projeto | Aulas | Entregue em | Tag (`projeto-0N`) | Feedback incorporado? | Autoteste do material |
+|---|---|---|---|---|---|
+| 0 | 1–8 | | | | /5 |
+| 1 | 9–26 | | | | /5 |
+| 2 | 27–44 | | | | /5 |
+| 3 | 45–68 | | | | /5 |
+| 4 | 69–84 | | | | /5 |
+| 5 | 85–106 | | | | /6 |
+| 6 | 107–122 | | | | /5 |
+| 7 | 123–144 | | | | /5 |
+
+A última coluna é da equipe, por conferência rápida; o registro item a item é individual, no [caderno de estudos](entrega.md#caderno-de-estudos-individual) de cada integrante.
