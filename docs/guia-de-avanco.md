@@ -18,7 +18,7 @@ A distribuição das aulas por incremento é uma **sugestão**. Os totais por pr
 4. Escreva o algoritmo em Portugol e faça o teste de mesa.
 5. Implemente em C e compile **sem avisos**: `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`.
 6. Execute os testes e registre resultado esperado e obtido.
-7. Faça um commit ao fim do incremento e preencha a retrospectiva.
+7. Faça um commit ao fim do incremento e preencha a retrospectiva. O [roteiro de git](guia-git.md) tem o ciclo de comandos de cada aula.
 
 **Ao fim de cada projeto**, marque no seu [caderno de estudos](entrega.md#caderno-de-estudos-individual) os itens do Autoteste do material correspondente e confira a lista **Posso avançar?**. Se algum item não estiver satisfeito, resolva antes de seguir: os projetos se apoiam uns nos outros (veja o [mapa de dependências](#mapa-de-dependências)).
 

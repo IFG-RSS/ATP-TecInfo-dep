@@ -8,10 +8,12 @@ Cada equipe trabalha em um **fork** deste repositório. O repositório principal
 2. Todos clonam o fork e registram o repositório principal como `upstream`:
 
    ```bash
-   git clone git@github.com:<usuario>/ATP-TecInfo-dep.git
+   git clone https://github.com/<usuario>/ATP-TecInfo-dep.git
    cd ATP-TecInfo-dep
-   git remote add upstream git@github.com:IFG-RSS/ATP-TecInfo-dep.git
+   git remote add upstream https://github.com/IFG-RSS/ATP-TecInfo-dep.git
    ```
+
+   Quem preferir SSH troca as URLs por `git@github.com:<usuario>/ATP-TecInfo-dep.git` e `git@github.com:IFG-RSS/ATP-TecInfo-dep.git`. O [roteiro de git](guia-git.md) explica como se identificar, autenticar e resolver os erros mais comuns.
 
 3. Crie `EQUIPE.md` na raiz do fork a partir do [modelo](../modelos/equipe.md) e envie o endereço do fork ao professor.
 
