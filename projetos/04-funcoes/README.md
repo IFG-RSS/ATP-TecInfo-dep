@@ -18,7 +18,7 @@ int maximo3(int a, int b, int c);
 int digito_verificador(long long numero);
 ```
 
-O grupo define comportamento para argumentos inválidos e o documenta. O dígito verificador é uma adaptação simplificada de Farrer 2.5.3.6 e prepara o projeto de registros.
+Você define o comportamento para argumentos inválidos e o documenta. O dígito verificador é uma adaptação simplificada de Farrer 2.5.3.6 e prepara o projeto de registros.
 
 ## Incrementos
 

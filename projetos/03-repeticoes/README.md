@@ -6,7 +6,7 @@
 
 ## Situação-problema
 
-A coordenação recebe registros um por vez e precisa produzir indicadores sem saber antecipadamente quantos registros chegarão. O grupo construirá o núcleo de um painel textual.
+A coordenação recebe registros um por vez e precisa produzir indicadores sem saber antecipadamente quantos registros chegarão. Você construirá o núcleo de um painel textual.
 
 ## Incrementos
 
