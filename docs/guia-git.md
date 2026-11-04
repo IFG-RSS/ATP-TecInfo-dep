@@ -60,16 +60,16 @@ ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 
 No Linux, `ssh-add ~/.ssh/id_ed25519`. A chave fica carregada até você reiniciar; o erro `Permission denied (publickey)` quase sempre significa que ela saiu do agente e precisa ser carregada de novo.
 
-## 3. Clonar o fork da equipe
+## 3. Clonar o repositório da equipe
 
-Um integrante cria o fork e adiciona os outros como colaboradores, conforme o [guia de entrega](entrega.md#preparação-uma-vez-por-equipe). Depois, cada um clona:
+O professor cria o repositório da equipe e convida cada integrante; **aceite o convite** antes de tentar clonar, conforme o [guia de entrega](entrega.md#preparação-uma-vez-por-equipe). Depois, cada um clona:
 
 ```bash
-git clone https://github.com/<usuario>/ATP-TecInfo-dep.git
-cd ATP-TecInfo-dep
+git clone https://github.com/IFG-RSS/atp-2026-<equipe>.git
+cd atp-2026-<equipe>
 ```
 
-Quem escolheu SSH usa `git@github.com:<usuario>/ATP-TecInfo-dep.git`.
+Quem escolheu SSH usa `git@github.com:IFG-RSS/atp-2026-<equipe>.git`.
 
 Registre o repositório da disciplina como `upstream`, para receber correções e enunciados novos:
 
@@ -148,7 +148,7 @@ git merge upstream/main
 git push
 ```
 
-Ou use o botão **Sync fork** na página do fork no GitHub.
+Se o merge parar com conflito, veja [conflitos](#conflitos).
 
 <a id="quando-algo-da-errado"></a>
 
@@ -195,7 +195,7 @@ Confira que o programa ainda compila antes de dar push. Para evitar conflitos: `
 
 | Comando | Para que serve |
 |---|---|
-| `git clone <url>` | baixar o fork pela primeira vez |
+| `git clone <url>` | baixar o repositório da equipe pela primeira vez |
 | `git pull` | trazer o que a equipe fez |
 | `git status` | ver o que mudou e o que será commitado |
 | `git diff` | ver as linhas que mudaram |
@@ -207,4 +207,4 @@ Confira que o programa ainda compila antes de dar push. Para evitar conflitos: `
 
 Não versione executáveis nem arquivos `.o`: compile para `build/`, que já é ignorado (veja o [guia de entrega](entrega.md#organização-dos-arquivos)).
 
-O fork é público. Não coloque matrícula, e-mail, telefone, token ou senha em nenhum arquivo do repositório.
+Não coloque matrícula, e-mail, telefone, token ou senha em nenhum arquivo do repositório: o histórico do git é permanente.

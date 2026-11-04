@@ -1,23 +1,25 @@
 # Guia de entrega
 
-Cada equipe trabalha em um **fork** deste repositório. O repositório principal contém apenas enunciados e material de apoio; o trabalho da equipe fica no fork.
+Cada equipe trabalha em um **repositório próprio** na organização [IFG-RSS](https://github.com/IFG-RSS), criado pelo professor. Este repositório contém apenas enunciados e material de apoio; o trabalho da equipe fica no repositório da equipe.
 
 ## Preparação (uma vez por equipe)
 
-1. Um integrante cria o fork no GitHub e adiciona os demais como colaboradores.
-2. Todos clonam o fork e registram o repositório principal como `upstream`:
+Informe ao professor o seu **usuário GitHub** pelo canal indicado por ele. O professor cria o repositório da equipe e convida cada integrante como colaborador.
+
+1. Aceite o convite do GitHub, pelo e-mail recebido ou em `https://github.com/IFG-RSS/atp-2026-<equipe>/invitations`. Sem aceitar, você não consegue dar `push`.
+2. Clone o repositório da equipe e registre **este** repositório como `upstream`, para receber enunciados corrigidos e material novo:
 
    ```bash
-   git clone https://github.com/<usuario>/ATP-TecInfo-dep.git
-   cd ATP-TecInfo-dep
+   git clone https://github.com/IFG-RSS/atp-2026-<equipe>.git
+   cd atp-2026-<equipe>
    git remote add upstream https://github.com/IFG-RSS/ATP-TecInfo-dep.git
    ```
 
-   Quem preferir SSH troca as URLs por `git@github.com:<usuario>/ATP-TecInfo-dep.git` e `git@github.com:IFG-RSS/ATP-TecInfo-dep.git`. O [roteiro de git](guia-git.md) explica como se identificar, autenticar e resolver os erros mais comuns.
+   Quem preferir SSH troca as URLs por `git@github.com:IFG-RSS/atp-2026-<equipe>.git` e `git@github.com:IFG-RSS/ATP-TecInfo-dep.git`. O [roteiro de git](guia-git.md) explica como se identificar, autenticar e resolver os erros mais comuns.
 
-3. Crie `EQUIPE.md` na raiz do fork a partir do [modelo](../modelos/equipe.md) e envie o endereço do fork ao professor.
+3. Crie `EQUIPE.md` na raiz a partir do [modelo](../modelos/equipe.md).
 
-Forks de repositórios públicos são públicos. Não inclua matrícula, e-mail, telefone ou qualquer dado pessoal além do nome.
+O repositório da equipe é privado, mas o histórico do git é permanente e o repositório pode ser aberto, arquivado ou compartilhado depois. Não inclua matrícula, e-mail, telefone ou qualquer dado pessoal além do nome.
 
 ## Organização dos arquivos
 
@@ -49,7 +51,7 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Wconversion projetos/04-funcoes/ferrament
 
 ## Caderno de estudos (individual)
 
-As entregas de projeto são da equipe; os **Autotestes dos materiais são individuais**. Cada integrante mantém o seu caderno no mesmo fork:
+As entregas de projeto são da equipe; os **Autotestes dos materiais são individuais**. Cada integrante mantém o seu caderno no repositório da equipe:
 
 ```text
 estudos/
@@ -58,7 +60,7 @@ estudos/
     └── m5-a6.c
 ```
 
-Um arquivo por pessoa evita conflito de merge quando a turma trabalha na mesma aula. O nome do arquivo é o **usuário GitHub**, nunca nome completo ou matrícula: o fork é público.
+Um arquivo por pessoa evita conflito de merge quando a turma trabalha na mesma aula. O nome do arquivo é o **usuário GitHub**, nunca nome completo ou matrícula. A correspondência entre usuário e estudante fica com o professor, fora do repositório.
 
 São 41 itens, somando os oito materiais. Cada um pede a resposta com as suas palavras, um exemplo próprio e, quando o item pede um programa, o arquivo e a saída obtida:
 
@@ -100,7 +102,7 @@ sh ferramentas/conferir-estudos.sh estudos/<usuario-github>.md
 
 ## Entrega de um projeto
 
-A entrega é o estado do fork no prazo. Antes do prazo, confira:
+A entrega é o estado do repositório da equipe no prazo. Antes do prazo, confira:
 
 1. o programa compila sem avisos com as opções do curso;
 2. `diario.md` está completo, com casos de teste (saída esperada e obtida) e retrospectiva;
@@ -113,7 +115,7 @@ Correções após feedback vão em novos commits, com o registro pedido na [aval
 
 ## Atualizações do enunciado
 
-Quando o repositório principal mudar, traga as alterações para o fork:
+Quando este repositório mudar, traga as alterações para o da equipe:
 
 ```bash
 git fetch upstream
@@ -121,4 +123,4 @@ git merge upstream/main
 git push
 ```
 
-Ou use o botão **Sync fork** no GitHub. Como as pastas dos projetos e a pasta `estudos/` só recebem arquivos novos da equipe, não há conflito com os enunciados.
+Como as pastas dos projetos e a pasta `estudos/` só recebem arquivos novos da equipe, o merge entra sem conflito com os enunciados.

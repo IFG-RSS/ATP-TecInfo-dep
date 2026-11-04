@@ -5,4 +5,4 @@
 | | |
 | | |
 
-Não inclua matrícula, e-mail ou telefone: o fork é público.
+Não inclua matrícula, e-mail ou telefone: o histórico do git é permanente.

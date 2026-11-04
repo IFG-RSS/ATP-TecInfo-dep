@@ -268,7 +268,7 @@ Sugestão para priorizar quando faltar tempo (a decisão é do professor):
 
 ## Acompanhamento
 
-Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no seu fork (por exemplo, em `EQUIPE.md`):
+Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no repositório da equipe (por exemplo, em `EQUIPE.md`):
 
 | Projeto | Aulas | Entregue em | Tag (`projeto-0N`) | Feedback incorporado? | Autoteste do material |
 |---|---|---|---|---|---|

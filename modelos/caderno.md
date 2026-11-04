@@ -1,6 +1,6 @@
 # Caderno de estudos — <usuário GitHub>
 
-Registro **individual** dos Autotestes dos [materiais de estudo](../materiais/00-pensamento-algoritmico.md). Copie este arquivo para `estudos/<seu-usuario-github>.md` no fork da equipe e preencha ao longo das aulas, no ritmo do [guia de avanço](../docs/guia-de-avanco.md).
+Registro **individual** dos Autotestes dos [materiais de estudo](../materiais/00-pensamento-algoritmico.md). Copie este arquivo para `estudos/<seu-usuario-github>.md` no repositório da equipe e preencha ao longo das aulas, no ritmo do [guia de avanço](../docs/guia-de-avanco.md).
 
 Cada item pede três coisas:
 
@@ -16,7 +16,7 @@ Confira a sua contagem e a compilação dos programas citados com:
 make estudos
 ```
 
-Não inclua matrícula, e-mail ou telefone: o fork é público.
+Não inclua matrícula, e-mail ou telefone: o histórico do git é permanente.
 
 ## Progresso
 

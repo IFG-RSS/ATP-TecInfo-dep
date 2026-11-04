@@ -20,7 +20,7 @@ A trilha parte da formulação de algoritmos e chega à construção de um siste
 
 Cada material de estudo explica o assunto do projeto e traz exemplos em C compilados e executados; os exemplos usam contextos diferentes dos enunciados, para ensinar a técnica sem entregar a solução. Cada material termina com um **Autoteste**; os 41 itens somados são registrados no [caderno de estudos](docs/entrega.md#caderno-de-estudos-individual) individual. O [guia de avanço](docs/guia-de-avanco.md) distribui as aulas, indica as leituras de cada incremento e lista os critérios para passar ao projeto seguinte.
 
-Consulte também o [plano do curso](docs/plano-do-curso.md), a [orientação PBL](docs/guia-pbl.md), o [sistema de avaliação](docs/avaliacao.md), o [guia de entrega](docs/entrega.md), o [roteiro de git](docs/guia-git.md) e a [folha de apoio de C](materiais/linguagem-c.md).
+Consulte também o [plano do curso](docs/plano-do-curso.md), a [orientação PBL](docs/guia-pbl.md), o [sistema de avaliação](docs/avaliacao.md), o [guia de entrega](docs/entrega.md), o [roteiro de git](docs/guia-git.md) e a [folha de apoio de C](materiais/linguagem-c.md). O professor encontra em [preparar a turma](docs/turmas.md) como criar os repositórios das equipes e adicionar os estudantes.
 
 ## Como estudar cada projeto
 
@@ -31,7 +31,7 @@ Consulte também o [plano do curso](docs/plano-do-curso.md), a [orientação PBL
 5. Escreva exemplos de entrada e saída e um algoritmo em Portugol.
 6. Faça uma primeira implementação em C.
 7. Teste casos normais, limites e entradas inválidas previstas no contrato.
-8. Revise em pares e entregue código, evidências de teste e retrospectiva no fork da equipe, conforme o [guia de entrega](docs/entrega.md).
+8. Revise em pares e entregue código, evidências de teste e retrospectiva no repositório da equipe, conforme o [guia de entrega](docs/entrega.md).
 
 ## Ambiente
 
