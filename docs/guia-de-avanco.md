@@ -268,17 +268,19 @@ Sugestão para priorizar quando faltar tempo (a decisão é do professor):
 
 ## Acompanhamento
 
-Como os projetos 0 a 6 valem 45 %, os desafios individuais 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no seu repositório:
+Como os projetos 0 a 6 valem 45 %, os [desafios individuais](avaliacao.md#desafios-individuais-de-transferência) 20 %, o projeto integrador 25 % e o diário, a revisão e as retrospectivas 10 % (veja a [avaliação](avaliacao.md)), vale manter o quadro abaixo atualizado no seu repositório.
 
-| Projeto | Aulas | Entregue em | Tag (`projeto-0N`) | Feedback incorporado? | Autoteste do material |
-|---|---|---|---|---|---|
-| 0 | 1–8 | | | | /5 |
-| 1 | 9–26 | | | | /5 |
-| 2 | 27–44 | | | | /5 |
-| 3 | 45–68 | | | | /5 |
-| 4 | 69–84 | | | | /5 |
-| 5 | 85–106 | | | | /6 |
-| 6 | 107–122 | | | | /5 |
-| 7 | 123–144 | | | | /5 |
+O prazo de cada projeto é a **última aula do seu intervalo** — a coluna *Prazo (aula)* abaixo. Anote na coluna seguinte a data que o professor publicar para ela; o que vale é o último commit enviado até lá ([guia de entrega, seção 10](entrega.md#10-prazo-e-checklist-da-entrega)).
+
+| Projeto | Aulas | Prazo (aula) | Prazo (data) | Entregue em | Tag (`projeto-0N`) | Issue de feedback fechada? | Autoteste do material |
+|---|---|---:|---|---|---|---|---|
+| 0 | 1–8 | 8 | | | | | /5 |
+| 1 | 9–26 | 26 | | | | | /5 |
+| 2 | 27–44 | 44 | | | | | /5 |
+| 3 | 45–68 | 68 | | | | | /5 |
+| 4 | 69–84 | 84 | | | | | /5 |
+| 5 | 85–106 | 106 | | | | | /6 |
+| 6 | 107–122 | 122 | | | | | /5 |
+| 7 | 123–144 | 144 | | | | | /5 |
 
 A última coluna é conferência rápida; o registro item a item fica no [caderno de estudos](entrega.md#caderno-de-estudos-individual).

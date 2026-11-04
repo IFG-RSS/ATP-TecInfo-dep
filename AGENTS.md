@@ -16,6 +16,7 @@ O projeto contém material PBL em Markdown, modelos em C17, oito projetos progre
 - Enunciados inspirados em obras bibliográficas devem ser adaptações autorais com rastreabilidade; não copie longos trechos protegidos.
 - Textos em Markdown ficam sob CC BY-NC-SA 4.0 e código (`.c`, `.h`, `.sh`, `Makefile`) sob MIT; novos arquivos seguem essa divisão e não incorporam material com licença incompatível.
 - Cada estudante trabalha em um repositório próprio na organização IFG-RSS, criado pelo professor, e não em fork; `docs/turmas.md` descreve a criação e `docs/entrega.md` e `docs/guia-git.md` o uso pelos estudantes. Mantenha os três coerentes.
+- O prazo de um projeto é a última aula do seu intervalo no `docs/guia-de-avanco.md`; o feedback vai em uma issue por projeto no repositório do estudante; a rotina de correção está em `docs/correcao.md`. Preserve a coerência entre esses três e `docs/avaliacao.md`, que fixa os pesos, a lista dos desafios individuais e a conversão da rubrica em nota.
 - As URLs de clone documentadas usam HTTPS, com SSH como alternativa.
 - O GitHub Classroom foi descontinuado em 28/08/2026; não reintroduza instruções baseadas nele.
 - Exemplos em C devem ser compatíveis com C17 e acessíveis a estudantes iniciantes.
@@ -33,6 +34,12 @@ Para conferir os cadernos de estudo individuais (contagem de itens de Autoteste 
 
 ```bash
 make estudos
+```
+
+As ferramentas do professor não entram em `make check`, porque dependem de rede e de um arquivo de estudantes fora do repositório. Confira a sintaxe delas com:
+
+```bash
+sh -n ferramentas/criar-repos-equipes.sh && sh -n ferramentas/conferir-entregas.sh
 ```
 
 Ao adicionar programas aos projetos, compile-os com `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`. Além disso:

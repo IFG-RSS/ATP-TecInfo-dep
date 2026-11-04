@@ -79,6 +79,8 @@ Envie a cada um a URL do seu repositório e aponte o [guia de entrega](entrega.m
 
 ## Durante o curso
 
+A rotina de correção de cada projeto — passagem mecânica, leitura do diário, arguição e a issue de feedback — está em [corrigir as entregas](correcao.md).
+
 **Publicar correção de enunciado ou material novo:** commit aqui e `git push`. Os estudantes recebem com `git fetch upstream && git merge upstream/main`, que avança sem conflito porque as pastas dos projetos e `estudos/` só recebem arquivos novos deles.
 
 **Conferir o caderno de um estudante:**

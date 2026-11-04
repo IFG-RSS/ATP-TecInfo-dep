@@ -100,6 +100,8 @@ Os nomes em `código` são **fixados pelo enunciado**: use exatamente esses. Ond
 
 Os artefatos que não são código (fluxograma, tabela de decisão, matriz desenhada, diagrama de chamadas) podem ser **texto ou tabela dentro do `diario.md`**. Se preferir desenhar no papel, fotografe e versione a imagem na pasta do projeto, com nome descritivo.
 
+Nos projetos 1 a 6, um dos itens do enunciado é o **desafio individual de transferência** — aplicar a técnica do projeto a um contexto diferente, sozinho e sem copiar o código. Os seis somam **20 % da nota final**, então vale saber qual é o seu: a lista está na [avaliação](avaliacao.md#desafios-individuais-de-transferência). Em geral o desafio pede um programa próprio; como o enunciado não fixa o nome, escolha um que diga o que é — `papelaria.c`, `margem.c`, `alturas.c` — e registre a escolha no diário.
+
 ## 4. Como trabalhar um incremento
 
 Os enunciados são divididos em incrementos. Trabalhe **um por vez**, na ordem, e faça um commit ao fim de cada um. O ciclo completo:
@@ -278,9 +280,22 @@ sh ferramentas/conferir-estudos.sh estudos/<seu-usuario-github>.md
 
 Por que o ritmo é avaliado: um repositório com um único commit gigante na véspera do prazo não mostra processo, e processo é o que o PBL avalia. O [roteiro de git](guia-git.md) tem a tabela de mensagens boas e ruins.
 
-## 10. Entregar: o checklist do prazo
+## 10. Prazo e checklist da entrega
 
-A entrega é o **estado do seu repositório no GitHub** no prazo. Não há envio por e-mail nem formulário. Percorra esta lista:
+A entrega é o **estado do seu repositório no GitHub** no prazo. Não há envio por e-mail nem formulário.
+
+**Quando fecha.** O prazo de um projeto é a **última aula do intervalo daquele projeto** no [guia de avanço](guia-de-avanco.md): o Projeto 1 ocupa as aulas 9 a 26 e fecha na aula 26, o Projeto 2 fecha na aula 44, e assim por diante. O professor publica as datas correspondentes na primeira aula do semestre; anote-as na coluna *Prazo* do quadro de acompanhamento do guia de avanço.
+
+**O que vale.** O último commit **enviado ao GitHub** até o prazo. Commit que ficou na sua máquina não conta, e o que chegar depois do prazo entra como recuperação (seção 11), não como entrega. Por isso a data importa:
+
+```bash
+git log -1 --date=short --format='%ad %s'   # data e mensagem do último commit
+git status -sb                              # "ahead" significa que falta push
+```
+
+**Se não vai dar.** Procure o professor **antes** do prazo, com o diário em mãos: a seção "Se você ficou para trás" do [guia de avanço](guia-de-avanco.md) diz por onde retomar. Depois do prazo, o que existe é recuperação.
+
+Antes de fechar o projeto, percorra esta lista:
 
 1. o programa compila **sem nenhum aviso** com as opções do curso;
 2. o programa roda e produz a saída que o enunciado pede;
@@ -300,6 +315,14 @@ git status -sb     # "## main...origin/main" sem "ahead" significa tudo enviado
 ```
 
 ## 11. Depois do feedback
+
+**Como o feedback chega.** O professor abre uma *issue* no seu repositório, uma por projeto, com o título `Projeto N — feedback`. Ela traz a rubrica preenchida, dimensão por dimensão, e a lista do que precisa mudar. O GitHub avisa por e-mail, e a aba **Issues** do seu repositório é a sua lista de pendências: issue aberta é pendência, e quem fecha é o professor, quando aceita a correção.
+
+**Como responder.** Não responda por comentário na issue: responda por **commits**, citando o número dela na mensagem, para que a correção fique ligada ao feedback.
+
+```bash
+git commit -m "Trata recebido menor que o total (#3)"
+```
 
 Correção não substitui a entrega anterior: vai em **commits novos**, para que o histórico mostre a evolução. Junto, registre no diário os quatro campos que a [avaliação](avaliacao.md) pede:
 
