@@ -42,6 +42,8 @@ As ferramentas do professor não entram em `make check`, porque dependem de rede
 sh -n ferramentas/criar-repos-equipes.sh && sh -n ferramentas/conferir-entregas.sh
 ```
 
+`ferramentas/criar-repos-equipes.sh` exige o GitHub CLI (`gh`) autenticado. `ferramentas/conferir-entregas.sh` usa o `gh` apenas com `--data`, para conferir o prazo pela hora do envio ao GitHub; sem ele, recorre à data do commit e marca a linha com `*`. Preserve esse comportamento opcional e mantenha-o coerente com `docs/correcao.md`.
+
 Ao adicionar programas aos projetos, compile-os com `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`. Além disso:
 
 1. documente aqui os comandos exatos;
