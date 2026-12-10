@@ -25,3 +25,5 @@
 - O que mudou entre a primeira hipótese e a solução?
 - Qual defeito ensinou mais?
 - O que você consegue explicar sem consultar o material?
+
+## Ferramentas e IA

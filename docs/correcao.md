@@ -48,13 +48,15 @@ fernanda           CP.R        0   --      1      2      3/5       2 2026-05-15 
 |---|---|
 | Diário | `C` contrato, `P` Portugol, `T` tabela de testes, `R` retrospectiva; `.` é "não encontrei" |
 | Testes | linhas da tabela com a coluna *Saída obtida* preenchida |
-| IA | a declaração de ferramentas e IA existe no diário |
-| Fontes | arquivos `.c` na pasta do projeto |
+| IA | a declaração de ferramentas e IA está preenchida no diário |
+| Fontes | arquivos `.c` na pasta do projeto, incluídas as subpastas |
 | Avisos | fontes que não compilam ou compilam com aviso; o detalhe vai para `~/turmas/atp-2026/erros-<estudante>-p<N>.txt` |
 | Caderno | itens do Autoteste marcados no material daquele projeto |
-| Commits | commits que tocaram a pasta do projeto |
-| Último | data do último commit na pasta |
-| Depois | commits que chegaram **depois** do prazo (só com `--data`) |
+| Commits | commits **do estudante** que tocaram a pasta do projeto |
+| Último | data do último commit do estudante na pasta |
+| Depois | commits do estudante que chegaram **depois** do prazo (só com `--data`) |
+
+`Commits`, `Último` e `Depois` não contam os commits deste repositório — os que criaram e corrigiram os enunciados. Projeto que o estudante não tocou aparece com `0` e `--`. Para isso o script lê os commits da disciplina no clone em que ele próprio está; mantenha esse clone atualizado.
 
 Três avisos sobre o que essa tabela é:
 
@@ -116,6 +118,16 @@ Modelo do corpo:
 | testes | 2 | só casos normais; falta limite e adverso |
 | comunicação | 3 | explicou a expressão; não sustentou a escolha do tipo |
 
+## Desafio individual
+
+| Dimensão | Nível | Observação |
+|---|---:|---|
+| compreensão | 3 | contrato próprio da papelaria |
+| algoritmo | 3 | |
+| C | 4 | |
+| testes | 2 | só casos normais |
+| comunicação | 3 | |
+
 ## Para corrigir
 
 1. Resolver o aviso `-Wconversion` da linha 14, sem remover a opção.
@@ -126,6 +138,8 @@ Modelo do corpo:
 
 Responda por commits que citem esta issue. Eu fecho quando a correção entrar.
 ```
+
+Nos projetos 1 a 6 a issue leva as duas tabelas: a do projeto, que não considera o item do desafio, e a do desafio individual, que vale à parte (veja a [avaliação](avaliacao.md#desafios-individuais-de-transferência)). Nos projetos 0 e 7 só há a primeira; no Projeto 0, sem a linha *C*.
 
 Duas regras para essa issue:
 
@@ -145,14 +159,27 @@ git -C ~/turmas/atp-2026/ana-clara diff <sha-da-entrega>..HEAD -- projetos/01-se
 
 Depois rode a passagem 1 outra vez no projeto: `Avisos` em zero é condição para aceitar.
 
+Aceita a correção, reavalie a rubrica, registre os níveis novos num comentário da issue e feche-a. A nota nova **substitui** a da entrega, sem teto e sem média com a anterior; o mesmo vale para o desafio individual.
+
 ## 6. Prazo
 
-O prazo de um projeto é a **última aula do intervalo daquele projeto** no [guia de avanço](guia-de-avanco.md) — Projeto 1 termina na aula 26, Projeto 2 na 44, e assim por diante. Publique as datas correspondentes na primeira aula do semestre; os estudantes anotam na coluna *Prazo* do quadro de acompanhamento.
+O prazo de um projeto é a **última aula do intervalo daquele projeto** no [guia de avanço](guia-de-avanco.md) — Projeto 1 termina na aula 26, Projeto 2 na 44, e assim por diante. Publique as datas correspondentes na primeira aula do ano letivo; os estudantes anotam na coluna *Prazo* do quadro de acompanhamento.
 
 Vale o último commit **enviado ao GitHub** até a data. É isso que `--data` confere: o script confere o estado daquele dia e conta, na coluna `Depois`, o que chegou depois. Commit posterior ao prazo não é entrega — é recuperação, e entra pelo caminho da seção 5.
 
+A data gravada num commit é escolhida por quem o cria, então ela não prova quando o trabalho chegou. Com `--data`, o script consulta o **registro de envios** do repositório no GitHub (a aba *Activity*) e confere o commit em que o ramo padrão estava ao fim do dia do prazo, no horário de Brasília. Essa consulta usa o [GitHub CLI](https://cli.github.com) autenticado. Sem ele, ou se a consulta falhar, o script recorre à data do commit e marca o estudante com `*`: nessa linha, `Depois` é indício, e a conferência é sua, em `https://github.com/IFG-RSS/atp-2026-<rótulo>/activity`.
+
 ## 7. Da rubrica à nota
 
-Cada projeto recebe cinco níveis de 0 a 4, somando no máximo 20 pontos; a nota do projeto é `soma / 20 × 10`. A composição final e os pesos estão na [avaliação](avaliacao.md), inclusive a lista dos desafios individuais de transferência, que valem 20 % e ficam dentro dos enunciados dos projetos 1 a 6.
+Cada projeto recebe cinco níveis de 0 a 4, somando no máximo 20 pontos; a nota do projeto é `soma / 20 × 10`. No Projeto 0, que não tem código, a dimensão *C* fica de fora e a nota é `soma / 16 × 10`.
 
-Ao fim do semestre, arquive os repositórios em vez de apagá-los (veja [preparar a turma](turmas.md)): eles são a evidência da avaliação.
+| Parcela | Como se calcula |
+|---|---|
+| projetos 0 a 6 (45 %) | média simples das sete notas |
+| desafios individuais (20 %) | média simples das seis notas, cada uma pela mesma rubrica |
+| projeto integrador (25 %) | nota do Projeto 7 |
+| diário, revisão e retrospectivas (10 %) | `5 × (itens sustentados / 41) + 5 × (média de comunicação / 4)` |
+
+A [avaliação](avaliacao.md) é a referência dessas regras, inclusive da lista dos desafios individuais, que ficam dentro dos enunciados dos projetos 1 a 6.
+
+Ao fim do ano letivo, arquive os repositórios em vez de apagá-los (veja [preparar a turma](turmas.md)): eles são a evidência da avaliação.
