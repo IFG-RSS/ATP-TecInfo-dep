@@ -159,7 +159,7 @@ Seção por seção:
 
 **Retrospectiva** — responda às três perguntas do modelo com honestidade; "deu tudo certo" não é retrospectiva. A pergunta sobre o que você explica sem consultar o material é a que mais ajuda a perceber lacuna antes da arguição.
 
-**Declaração de ferramentas e IA** — acrescente ao fim do diário, sempre, mesmo que seja para dizer que não usou:
+**Declaração de ferramentas e IA** — é a última seção do modelo; preencha sempre, mesmo que seja para dizer que não usou:
 
 ```markdown
 ## Ferramentas e IA
@@ -284,9 +284,9 @@ Por que o ritmo é avaliado: um repositório com um único commit gigante na vé
 
 A entrega é o **estado do seu repositório no GitHub** no prazo. Não há envio por e-mail nem formulário.
 
-**Quando fecha.** O prazo de um projeto é a **última aula do intervalo daquele projeto** no [guia de avanço](guia-de-avanco.md): o Projeto 1 ocupa as aulas 9 a 26 e fecha na aula 26, o Projeto 2 fecha na aula 44, e assim por diante. O professor publica as datas correspondentes na primeira aula do semestre; anote-as na coluna *Prazo* do quadro de acompanhamento do guia de avanço.
+**Quando fecha.** O prazo de um projeto é a **última aula do intervalo daquele projeto** no [guia de avanço](guia-de-avanco.md): o Projeto 1 ocupa as aulas 9 a 26 e fecha na aula 26, o Projeto 2 fecha na aula 44, e assim por diante. O professor publica as datas correspondentes na primeira aula do ano letivo; anote-as na coluna *Prazo* do quadro de acompanhamento do guia de avanço.
 
-**O que vale.** O último commit **enviado ao GitHub** até o prazo. Commit que ficou na sua máquina não conta, e o que chegar depois do prazo entra como recuperação (seção 11), não como entrega. Por isso a data importa:
+**O que vale.** O último commit **enviado ao GitHub** até o prazo. Commit que ficou na sua máquina não conta, e o que chegar depois do prazo entra como recuperação (seção 11), não como entrega. Conta a hora em que o `git push` chegou ao GitHub, que fica registrada lá, e não a data escrita no commit. Por isso a data importa:
 
 ```bash
 git log -1 --date=short --format='%ad %s'   # data e mensagem do último commit
@@ -316,7 +316,7 @@ git status -sb     # "## main...origin/main" sem "ahead" significa tudo enviado
 
 ## 11. Depois do feedback
 
-**Como o feedback chega.** O professor abre uma *issue* no seu repositório, uma por projeto, com o título `Projeto N — feedback`. Ela traz a rubrica preenchida, dimensão por dimensão, e a lista do que precisa mudar. O GitHub avisa por e-mail, e a aba **Issues** do seu repositório é a sua lista de pendências: issue aberta é pendência, e quem fecha é o professor, quando aceita a correção.
+**Como o feedback chega.** O professor abre uma *issue* no seu repositório, uma por projeto, com o título `Projeto N — feedback`. Ela traz a rubrica preenchida, dimensão por dimensão, e a lista do que precisa mudar. Nos projetos 1 a 6 há uma segunda tabela, só do desafio individual, que é avaliado à parte. O GitHub avisa por e-mail, e a aba **Issues** do seu repositório é a sua lista de pendências: issue aberta é pendência, e quem fecha é o professor, quando aceita a correção.
 
 **Como responder.** Não responda por comentário na issue: responda por **commits**, citando o número dela na mensagem, para que a correção fique ligada ao feedback.
 
@@ -334,6 +334,8 @@ Correção não substitui a entrega anterior: vai em **commits novos**, para que
 - **Correção:** `if (recebido < total)` imprime mensagem e encerra sem calcular.
 - **Teste que comprova:** caso 4 da tabela, que antes falhava e agora passa.
 ```
+
+**O que muda na nota.** Quando o professor aceita a correção e fecha a issue, a rubrica é reavaliada e a nota nova **substitui** a anterior. Vale a pena corrigir.
 
 Se você ficou para trás, a seção "Se você ficou para trás" do [guia de avanço](guia-de-avanco.md) diz por onde retomar. Procure o professor com o diário em mãos, não depois do prazo.
 

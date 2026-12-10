@@ -40,8 +40,8 @@ Sem essa tabela, `make estudos` mostra `usuario-github 41/41` e não há como sa
 Monte um arquivo **fora deste repositório**, uma linha por repositório: um rótulo, que vira o sufixo do nome, seguido dos usuários GitHub que terão escrita nele. Um usuário por linha dá um repositório individual:
 
 ```text
-ana-clara  aninha1910p
-fernanda   fnicollyzago2019-glitch
+ana-clara  usuario-exemplo-1
+fernanda   usuario-exemplo-2
 ```
 
 Vários usuários na mesma linha dão um repositório compartilhado:
@@ -95,4 +95,4 @@ git log --follow --format='%ad %an %s' --date=short -- estudos/<usuario>.md
 
 **Estudante que entra depois:** acrescente uma linha ao arquivo da seção 3 e rode o script de novo; repositórios que já existem não são recriados.
 
-**Ao fim do semestre:** arquive os repositórios (**Settings → Archive this repository**) em vez de apagá-los. Ficam somente para leitura e preservam a evidência de avaliação.
+**Ao fim do ano letivo:** arquive os repositórios (**Settings → Archive this repository**) em vez de apagá-los. Ficam somente para leitura e preservam a evidência de avaliação.

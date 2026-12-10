@@ -16,6 +16,12 @@
 # --data       confere o estado do repositório até aquela data (o prazo) e
 #              conta os commits que chegaram depois
 #
+# Com --data, vale a hora em que o commit CHEGOU ao GitHub, e não a data
+# gravada no commit, que o estudante controla. Para isso o script consulta o
+# registro de envios do repositório com o GitHub CLI (gh). Sem o gh, ou se a
+# consulta falhar, ele usa a data do commit e marca a linha com "*": trate
+# essa linha como indício e confira a aba Activity do repositório.
+#
 # O arquivo de estudantes é o mesmo usado por criar-repos-equipes.sh: uma linha
 # por repositório, com o rótulo seguido dos usuários GitHub. Ele contém dado
 # pessoal e fica FORA deste repositório.
@@ -24,20 +30,27 @@
 #   Diário   indícios de preenchimento: C contrato, P Portugol, T testes,
 #            R retrospectiva; ponto no lugar da letra quer dizer "não achei"
 #   Testes   linhas da tabela de testes com a coluna "Saída obtida" preenchida
-#   IA       declaração de ferramentas e IA presente no diário
-#   Fontes   arquivos .c na pasta do projeto
+#   IA       declaração de ferramentas e IA preenchida no diário
+#   Fontes   arquivos .c na pasta do projeto, incluídas as subpastas
 #   Avisos   fontes que não compilam ou que compilam com avisos
 #   Caderno  itens do Autoteste marcados no material do projeto
-#   Commits  commits que tocaram a pasta do projeto
-#   Último   data do último commit na pasta do projeto
-#   Depois   commits na pasta do projeto após a data do prazo (só com --data)
+#   Commits  commits do estudante que tocaram a pasta do projeto
+#   Último   data do último commit do estudante na pasta do projeto
+#   Depois   commits do estudante na pasta do projeto que chegaram após o
+#            prazo (só com --data)
+#
+# Commits, Último e Depois não contam os commits do repositório da disciplina
+# (os que criaram e corrigiram os enunciados): projeto que o estudante não
+# tocou aparece com 0 commits.
 #
 # As colunas Diário e Testes são indício, não prova: elas dizem onde olhar, e a
 # leitura do diário continua sendo sua. Entrega incompleta não é erro do script;
 # erro é repositório que não pode ser lido.
 #
 # Variáveis de ambiente: ORG (padrão IFG-RSS), PREFIXO (padrão atp-2026),
-# DIR (padrão ~/turmas/<PREFIXO>), CC, CFLAGS.
+# DIR (padrão ~/turmas/<PREFIXO>), BASE (clone do repositório da disciplina;
+# padrão: o repositório em que este script está), FUSO (horas em relação a
+# UTC para o fim do dia do prazo; padrão -3), CC, CFLAGS.
 
 set -u
 
@@ -47,6 +60,8 @@ DIR=${DIR:-$HOME/turmas/$PREFIXO}
 CC=${CC:-cc}
 CFLAGS=${CFLAGS:--std=c17 -Wall -Wextra -Wpedantic -Wconversion}
 ESPERADOS='5 5 5 5 5 6 5 5'
+BASE=${BASE:-$(cd "$(dirname "$0")/.." && pwd)}
+FUSO=${FUSO:--3}
 
 PROJETO=
 DATA=
@@ -57,7 +72,7 @@ while [ "$#" -gt 0 ]; do
         --projeto) PROJETO=${2:-}; shift 2 ;;
         --data) DATA=${2:-}; shift 2 ;;
         --atualizar) ATUALIZAR=sim; shift ;;
-        -h|--help) sed -n '2,45p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,53p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         -*) echo "Opção desconhecida: $1" >&2; exit 2 ;;
         *) break ;;
     esac
@@ -80,6 +95,11 @@ if [ -n "$DATA" ]; then
     esac
 fi
 
+case "$FUSO" in
+    [0-9]|[0-9][0-9]|-[0-9]|-[0-9][0-9]) ;;
+    *) echo "ERRO: FUSO é um número inteiro de horas, como -3." >&2; exit 2 ;;
+esac
+
 arquivo=$1
 [ -f "$arquivo" ] || { echo "ERRO: $arquivo não existe." >&2; exit 1; }
 command -v git >/dev/null 2>&1 || { echo "ERRO: git não encontrado." >&2; exit 1; }
@@ -96,6 +116,20 @@ case "${ORIGEM_SSH:-auto}" in
         esac
         ;;
 esac
+
+if ! git -C "$BASE" rev-parse --git-dir >/dev/null 2>&1; then
+    echo "ERRO: $BASE não é um clone do repositório da disciplina (variável BASE)." >&2
+    exit 1
+fi
+
+usar_gh=nao
+if [ -n "$DATA" ]; then
+    if command -v gh >/dev/null 2>&1; then
+        usar_gh=sim
+    else
+        echo "AVISO: gh não encontrado; o prazo será conferido pela data do commit." >&2
+    fi
+fi
 
 mkdir -p "$DIR"
 trabalho=$(mktemp -d "${TMPDIR:-/tmp}/conferir-entregas.XXXXXX")
@@ -160,6 +194,19 @@ itens_marcados() {
     ' "$1"
 }
 
+# Imprime o commit em que o ramo padrão estava no GitHub ao fim do dia do
+# prazo, pelo registro de envios do repositório. Falha se não houver consulta.
+estado_no_prazo() {
+    ramo=$(git -C "$2" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null) || return 1
+    ramo=${ramo#origin/}
+    gh api --paginate "repos/$1/activity?ref=$ramo&per_page=100" --jq "
+        ((\"${DATA}T23:59:59Z\" | fromdateiso8601) - ($FUSO * 3600)) as \$limite
+        | [.[] | select((.timestamp | sub(\"\\\\.[0-9]+\"; \"\") | fromdateiso8601) <= \$limite)]
+        | first | .after // empty" </dev/null 2>/dev/null > "$trabalho/envios.txt" || return 1
+    echo "ok"
+    head -1 "$trabalho/envios.txt"
+}
+
 cabecalho() {
     if [ -n "$DATA" ]; then
         printf '%-18s %-6s %6s %4s %6s %6s %8s %7s %10s %6s\n' \
@@ -173,13 +220,14 @@ cabecalho() {
 
 echo "Projeto $PROJETO   organização: $ORG   clones em: $DIR"
 if [ -n "$DATA" ]; then
-    echo "Prazo: $DATA (o estado conferido é o do último commit até essa data)"
+    echo "Prazo: $DATA (o estado conferido é o que estava no GitHub ao fim desse dia)"
 fi
 echo
 cabecalho
 
 falhas=0
 avisos_totais=0
+sem_registro=0
 
 while IFS= read -r linha || [ -n "$linha" ]; do
     case "$linha" in ''|\#*) continue ;; esac
@@ -222,10 +270,35 @@ while IFS= read -r linha || [ -n "$linha" ]; do
         fi
     fi
 
+    # Os commits do repositório da disciplina entram como referência, para
+    # não serem contados como trabalho do estudante.
+    if ! git -C "$destino" fetch --quiet "$BASE" \
+            '+refs/heads/*:refs/remotes/base/local/*' \
+            '+refs/remotes/*:refs/remotes/base/remoto/*' 2>"$trabalho/git.txt"; then
+        echo "ERRO: não foi possível ler os commits da disciplina em $BASE:" >&2
+        sed 's/^/  /' "$trabalho/git.txt" >&2
+        falhas=$((falhas + 1))
+        continue
+    fi
+
+    marca=
     if [ -n "$DATA" ]; then
-        ref=$(git -C "$destino" rev-list -1 --before="$DATA 23:59:59" origin/HEAD 2>/dev/null || true)
+        ref=
+        consultado=nao
+        if [ "$usar_gh" = sim ] && estado_no_prazo "$ORG/$repo" "$destino" > "$trabalho/estado.txt"; then
+            consultado=sim
+            ref=$(sed -n '2p' "$trabalho/estado.txt")
+            if [ -n "$ref" ] && ! git -C "$destino" cat-file -e "$ref^{commit}" 2>/dev/null; then
+                git -C "$destino" fetch --quiet origin "$ref" 2>/dev/null || true
+            fi
+        fi
+        if [ "$consultado" = nao ]; then
+            marca='*'
+            sem_registro=$((sem_registro + 1))
+            ref=$(git -C "$destino" rev-list -1 --before="$DATA 23:59:59" origin/HEAD 2>/dev/null || true)
+        fi
         if [ -z "$ref" ]; then
-            printf '%-18s %s\n' "$rotulo" "sem nenhum commit até $DATA"
+            printf '%-18s %s\n' "$rotulo$marca" "sem nenhum envio até $DATA"
             continue
         fi
     else
@@ -262,7 +335,7 @@ while IFS= read -r linha || [ -n "$linha" ]; do
         testes=$(testes_com_evidencia "$diario")
         if [ "$testes" -gt 0 ]; then flags="${flags}T"; else flags="${flags}."; fi
         if retrospectiva_preenchida "$diario"; then flags="${flags}R"; else flags="${flags}."; fi
-        if grep -q '^## Ferramentas e IA' "$diario"; then ia=ok; else ia='--'; fi
+        if secao_preenchida "$diario" 'Ferramentas e IA'; then ia=ok; else ia='--'; fi
     else
         flags='falta'
     fi
@@ -271,19 +344,19 @@ while IFS= read -r linha || [ -n "$linha" ]; do
     avisos=0
     log_erros="$DIR/erros-$rotulo-p$PROJETO.txt"
     rm -f "$log_erros"
-    for fonte in "$pasta"/*.c; do
-        [ -f "$fonte" ] || continue
+    find "$pasta" -type f -name '*.c' | sort > "$trabalho/fontes.txt"
+    while IFS= read -r fonte; do
         fontes=$((fontes + 1))
-        if ! $CC $CFLAGS -I"$pasta" -c "$fonte" -o "$trabalho/objeto.o" 2>"$trabalho/cc.txt" ||
+        if ! $CC $CFLAGS -I"$pasta" -I"$(dirname "$fonte")" -c "$fonte" -o "$trabalho/objeto.o" 2>"$trabalho/cc.txt" ||
                 [ -s "$trabalho/cc.txt" ]; then
             avisos=$((avisos + 1))
             {
-                echo "== $(basename "$fonte")"
+                echo "== ${fonte#"$pasta"/}"
                 cat "$trabalho/cc.txt"
                 echo
             } >> "$log_erros"
         fi
-    done
+    done < "$trabalho/fontes.txt"
     [ "$avisos" -eq 0 ] || avisos_totais=$((avisos_totais + 1))
 
     marcados=0
@@ -301,15 +374,17 @@ while IFS= read -r linha || [ -n "$linha" ]; do
         caderno_col="$marcados/$esperado_caderno"
     fi
 
-    commits=$(git -C "$destino" rev-list --count "$ref" -- "$relativa" 2>/dev/null || echo 0)
-    ultimo=$(git -C "$destino" log -1 --format=%ad --date=short "$ref" -- "$relativa" 2>/dev/null || true)
+    commits=$(git -C "$destino" rev-list --count "$ref" --not --remotes=base \
+        -- "$relativa" 2>/dev/null || echo 0)
+    ultimo=$(git -C "$destino" log -1 --format=%ad --date=short "$ref" --not --remotes=base \
+        -- "$relativa" 2>/dev/null || true)
     [ -n "$ultimo" ] || ultimo='--'
 
     if [ -n "$DATA" ]; then
-        depois=$(git -C "$destino" rev-list --count --after="$DATA 23:59:59" origin/HEAD \
+        depois=$(git -C "$destino" rev-list --count origin/HEAD --not "$ref" --remotes=base \
             -- "$relativa" 2>/dev/null || echo 0)
         printf '%-18s %-6s %6s %4s %6s %6s %8s %7s %10s %6s\n' \
-            "$rotulo" "$flags" "$testes" "$ia" "$fontes" "$avisos" \
+            "$rotulo$marca" "$flags" "$testes" "$ia" "$fontes" "$avisos" \
             "$caderno_col" "$commits" "$ultimo" "$depois"
     else
         printf '%-18s %-6s %6s %4s %6s %6s %8s %7s %10s\n' \
@@ -321,6 +396,9 @@ done < "$arquivo"
 echo
 if [ "$avisos_totais" -gt 0 ]; then
     echo "Erros e avisos de compilação em $DIR/erros-<estudante>-p$PROJETO.txt"
+fi
+if [ "$sem_registro" -gt 0 ]; then
+    echo "* prazo conferido pela data do commit, que o estudante controla: confira a aba Activity."
 fi
 if [ "$falhas" -gt 0 ]; then
     echo "$falhas repositório(s) não pôde(puderam) ser conferido(s)."
