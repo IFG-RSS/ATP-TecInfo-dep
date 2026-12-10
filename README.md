@@ -20,7 +20,7 @@ A trilha parte da formulação de algoritmos e chega à construção de um siste
 
 Cada material de estudo explica o assunto do projeto e traz exemplos em C compilados e executados; os exemplos usam contextos diferentes dos enunciados, para ensinar a técnica sem entregar a solução. Cada material termina com um **Autoteste**; os 41 itens somados são registrados no [caderno de estudos](docs/entrega.md#caderno-de-estudos-individual) individual. O [guia de avanço](docs/guia-de-avanco.md) distribui as aulas, indica as leituras de cada incremento e lista os critérios para passar ao projeto seguinte.
 
-Consulte também o [plano do curso](docs/plano-do-curso.md), a [orientação PBL](docs/guia-pbl.md), o [sistema de avaliação](docs/avaliacao.md), o [guia de entrega](docs/entrega.md), o [roteiro de git](docs/guia-git.md) e a [folha de apoio de C](materiais/linguagem-c.md). O professor encontra em [preparar a turma](docs/turmas.md) como criar os repositórios e adicionar os estudantes, e em [corrigir as entregas](docs/correcao.md) a rotina de correção de cada projeto.
+Consulte também o [plano do curso](docs/plano-do-curso.md), a [orientação PBL](docs/guia-pbl.md), o [sistema de avaliação](docs/avaliacao.md), o [guia de entrega](docs/entrega.md), o [roteiro de retomada](docs/roteiro-de-retomada.md) para quem vai fazer ou refazer entregas, o [roteiro de git](docs/guia-git.md) e a [folha de apoio de C](materiais/linguagem-c.md). O professor encontra em [preparar a turma](docs/turmas.md) como criar os repositórios e adicionar os estudantes, e em [corrigir as entregas](docs/correcao.md) a rotina de correção de cada projeto.
 
 ## Como estudar cada projeto
 

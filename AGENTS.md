@@ -15,7 +15,7 @@ O projeto contém material PBL em Markdown, modelos em C17, oito projetos progre
 - Nunca inclua credenciais, tokens, segredos ou dados pessoais no repositório.
 - Enunciados inspirados em obras bibliográficas devem ser adaptações autorais com rastreabilidade; não copie longos trechos protegidos.
 - Textos em Markdown ficam sob CC BY-NC-SA 4.0 e código (`.c`, `.h`, `.sh`, `Makefile`) sob MIT; novos arquivos seguem essa divisão e não incorporam material com licença incompatível.
-- Cada estudante trabalha em um repositório próprio na organização IFG-RSS, criado pelo professor, e não em fork; `docs/turmas.md` descreve a criação e `docs/entrega.md` e `docs/guia-git.md` o uso pelos estudantes. Mantenha os três coerentes.
+- Cada estudante trabalha em um repositório próprio na organização IFG-RSS, criado pelo professor, e não em fork; `docs/turmas.md` descreve a criação e `docs/entrega.md` e `docs/guia-git.md` o uso pelos estudantes. Mantenha os três coerentes. `docs/roteiro-de-retomada.md` é um passo a passo que resume essas regras para quem faz ou refaz entregas; ao mudar uma regra, atualize-o também.
 - O prazo de um projeto é a última aula do seu intervalo no `docs/guia-de-avanco.md`; o feedback vai em uma issue por projeto no repositório do estudante; a rotina de correção está em `docs/correcao.md`. Preserve a coerência entre esses três e `docs/avaliacao.md`, que fixa os pesos, a lista dos desafios individuais e a conversão da rubrica em nota.
 - As URLs de clone documentadas usam HTTPS, com SSH como alternativa.
 - O GitHub Classroom foi descontinuado em 28/08/2026; não reintroduza instruções baseadas nele.
