@@ -186,7 +186,7 @@ testes_com_evidencia() {
 itens_marcados() {
     awk -v material="$2" '
         index($0, "## ") == 1 {
-            ativa = ($0 == "## Material " material)
+            ativa = ($2 == "Material" && $3 == material)
             next
         }
         ativa && /^- \[[xX]\]/ { n++ }
