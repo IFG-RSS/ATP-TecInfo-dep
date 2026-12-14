@@ -186,7 +186,7 @@ testes_com_evidencia() {
 itens_marcados() {
     awk -v material="$2" '
         index($0, "## ") == 1 {
-            ativa = ($0 == "## Material " material)
+            ativa = ($2 == "Material" && $3 == material)
             next
         }
         ativa && /^- \[[xX]\]/ { n++ }
@@ -404,4 +404,4 @@ if [ "$falhas" -gt 0 ]; then
     echo "$falhas repositório(s) não pôde(puderam) ser conferido(s)."
     exit 1
 fi
-echo "Todos os repositórios foram lidos. A leitura do diário e a arguição são a próxima etapa."
+echo "Todos os repositórios foram lidos. A leitura do diário é a próxima etapa."

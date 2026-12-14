@@ -157,7 +157,7 @@ Seção por seção:
 
 **Casos de teste** — a tabela, preenchida como na seção 7.
 
-**Retrospectiva** — responda às três perguntas do modelo com honestidade; "deu tudo certo" não é retrospectiva. A pergunta sobre o que você explica sem consultar o material é a que mais ajuda a perceber lacuna antes da arguição.
+**Retrospectiva** — responda às três perguntas do modelo com honestidade; "deu tudo certo" não é retrospectiva. A pergunta sobre o que você explica sem consultar o material é a que mais ajuda a perceber lacuna.
 
 **Declaração de ferramentas e IA** — é a última seção do modelo; preencha sempre, mesmo que seja para dizer que não usou:
 
@@ -170,7 +170,7 @@ Seção por seção:
 - Não usei IA para escrever o algoritmo nem o Portugol.
 ```
 
-A regra do curso é esta: ferramentas e IA podem explicar erros, sugerir testes ou revisar estilo; você declara o uso, verifica a resposta e **explica cada linha entregue**. Entregar o que você não sabe explicar é o pior resultado possível, porque a arguição é parte da avaliação.
+A regra do curso é esta: ferramentas e IA podem explicar erros, sugerir testes ou revisar estilo; você declara o uso, verifica a resposta e **explica cada linha entregue**. Entregar o que você não sabe explicar é o pior resultado possível: o diário, os testes e o caderno pedem a sua explicação, e é ela que é avaliada.
 
 ## 6. Como compilar
 
@@ -360,8 +360,8 @@ Como as pastas dos projetos e a pasta `estudos/` só recebem arquivos novos seus
 | só casos felizes na tabela | dimensão *testes* cai para 2 ou menos | um caso limite e um adverso por contrato |
 | entregar com aviso de compilação | dimensão *C* cai; critério de aceitação não cumprido | compile com as opções do curso antes de commitar |
 | diário preenchido na véspera | dimensão *compreensão* e o histórico não sustentam | preencha durante, commite a cada incremento |
-| copiar as respostas do Autoteste | item não cumpre o que pede; a arguição revela | responda primeiro, confira depois |
+| copiar as respostas do Autoteste | item não cumpre o que pede e não conta | responda primeiro, confira depois |
 | executável versionado | repositório poluído; aparece na revisão | compile para `build/` e use `git add` por nome |
 | e-mail errado no git | commits não ligados à sua conta; autoria não comprovada | seção 1 do [roteiro de git](guia-git.md) |
 | alterar enunciado ou material | conflito em cada atualização do `upstream` | avise o erro ao professor; não edite |
-| código que você não explica | a arguição é parte da nota | declare o uso de IA e entenda cada linha |
+| código que você não explica | diário e testes deixam de bater com o programa | declare o uso de IA e entenda cada linha |

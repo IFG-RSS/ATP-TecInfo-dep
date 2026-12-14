@@ -8,7 +8,7 @@ Este roteiro não troca as regras: ele resume, em ordem de execução, o que est
 
 ## O que é avaliado, em uma tela
 
-Cada projeto recebe nota de 0 a 4 em cinco dimensões. Saber o que cada uma olha diz onde gastar o seu tempo:
+Cada projeto recebe nota de 0 a 4 em quatro dimensões. Saber o que cada uma olha diz onde gastar o seu tempo:
 
 | Dimensão | O que o professor procura | Onde aparece |
 |---|---|---|
@@ -16,13 +16,11 @@ Cada projeto recebe nota de 0 a 4 em cinco dimensões. Saber o que cada uma olha
 | algoritmo | solução correta, escrita em Portugol antes do código | seção `## Portugol` do diário |
 | C | programa que compila **sem nenhum aviso** e faz o que o enunciado pede | arquivos `.c` e `.h` |
 | testes | casos normal, limite e adverso, com a saída **realmente obtida** | seção `## Casos de teste` do diário |
-| comunicação | você explica, com as suas palavras, o que entregou | arguição presencial |
 
-Três coisas valem nota e são as mais esquecidas:
+Duas coisas valem nota e são as mais esquecidas:
 
 - o **desafio individual** dos projetos 1 a 6, que soma 20 % da nota final (passo 7);
-- o **caderno de estudos**, com os 41 itens de Autoteste (parte B);
-- a **arguição**: cinco minutos, presencial, com o seu programa rodando. Código que você não sabe explicar não recebe nota por existir.
+- o **caderno de estudos**, com os 41 itens de Autoteste (parte B).
 
 ## Parte A — Preparar o repositório (uma vez)
 
@@ -72,7 +70,7 @@ mkdir -p estudos
 cp modelos/caderno.md estudos/<seu-usuario-github>.md
 ```
 
-**B2. Para cada item do Autoteste**, preencha os campos do item e só então troque `- [ ]` por `- [x]` na lista do material. Item sem `[x]` não é contado; item com `[x]` e campos vazios não se sustenta na arguição.
+**B2. Para cada item do Autoteste**, preencha os campos do item e só então troque `- [ ]` por `- [x]` na lista do material. Item sem `[x]` não é contado; item com `[x]` e campos vazios não conta.
 
 ```markdown
 - [x] **A1.5** 200 minutos em horas e minutos
@@ -85,7 +83,7 @@ cp modelos/caderno.md estudos/<seu-usuario-github>.md
 - **Saída obtida:** `3 h 20 min`
 ```
 
-**B3. Responda antes de olhar a resposta do material.** As respostas publicadas servem para conferir. Na arguição, dois itens marcados são sorteados e você explica com as suas palavras; item que você não explica deixa de contar.
+**B3. Responda antes de olhar a resposta do material.** As respostas publicadas servem para conferir. O caderno é lido ao lado do material: item que repete a resposta publicada, ou que responde a outra pergunta, não conta.
 
 **B4. Confira a contagem:**
 
@@ -163,7 +161,7 @@ Na seção `## Portugol`, escreva o algoritmo na notação do Material 0, **ante
 
 Faça **todos os incrementos** do enunciado, um por vez, e confira os **critérios de aceitação**. Além do código, cada projeto pede um artefato extra (tabela de tipos, tabela de decisão, diagrama de chamadas, manual…): a lista está na [seção 3 do guia de entrega](entrega.md#3-o-que-entregar-em-cada-projeto), e ele pode ser texto ou tabela dentro do diário.
 
-Use apenas o que os materiais ensinam até aquele projeto. Se usar um recurso que ainda não foi estudado, você vai precisar explicá-lo na arguição.
+Use apenas o que os materiais ensinam até aquele projeto. Se usar um recurso que ainda não foi estudado, explique-o no diário, com as suas palavras.
 
 ### Passo 6 — Compile sem nenhum aviso
 
@@ -281,12 +279,12 @@ Marque cada linha antes de passar ao projeto seguinte:
 | programa com erro ou aviso de compilação | dimensão *C* cai e o critério de aceitação não é cumprido | passo 6 |
 | desafio individual ausente ou só em texto | parte dos 20 % fica zerada | passo 7 |
 | caderno inexistente, sem `[x]` ou ainda com `seu-usuario` no título e nos caminhos | nenhum item contado; programa citado não é encontrado | parte B |
-| resposta do caderno que não responde à pergunta do material | o item não se sustenta na arguição | reler a pergunta no Autoteste do material antes de responder |
+| resposta do caderno que não responde à pergunta do material | o item não conta | reler a pergunta no Autoteste do material antes de responder |
 | arquivo `.h` com o conteúdo do `.c` (ou o contrário) | o projeto inteiro deixa de compilar | abrir cada arquivo no navegador depois do `push` e compilar tudo de novo |
 | linha de teste marcada "ok" para algo que o programa não faz | a tabela perde a credibilidade toda | só registrar o que você rodou |
 | seção de ferramentas e IA vazia | item da entrega não cumprido | passo 9 |
 | enunciado (`README.md`) alterado | conflito nas atualizações; a referência de correção é a do curso | `git checkout upstream/main -- projetos/<pasta>/README.md` e novo commit |
-| diário descreve arquivos ou menus que o programa não tem | a leitura não se sustenta na arguição | atualizar o diário depois de mudar o programa |
+| diário descreve arquivos ou menus que o programa não tem | o diário deixa de valer como evidência | atualizar o diário depois de mudar o programa |
 | tudo enviado de uma vez por upload | o histórico não mostra processo | trabalhar pelo terminal, com um commit por incremento |
 | dado pessoal no diário | fica no histórico para sempre | remover agora e não repetir |
 
