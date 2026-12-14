@@ -24,7 +24,7 @@ Os 20 % de desafios individuais **não são trabalho extra**: são itens que já
 | 5 | contagens sobre uma frase lida com `fgets` | incremento 6 |
 | 6 | tabela de frequências de uma pesquisa de 5 opções | incremento 5 |
 
-São seis desafios, cada um valendo um sexto dos 20 % — cerca de 3,3 % da nota final. Cada desafio recebe a **mesma rubrica de 0 a 4** dos projetos, em uma linha própria da issue de feedback daquele projeto, e a nota dele é `soma / 20 × 10`. Para não contar duas vezes, o desafio **fica fora da nota do projeto**: a rubrica do projeto olha os demais itens do enunciado. O Projeto 0 não tem desafio porque é diagnóstico e ainda não há técnica a transferir; o Projeto 7 não tem porque ele é o próprio projeto integrador, avaliado nos 25 %.
+São seis desafios, cada um valendo um sexto dos 20 % — cerca de 3,3 % da nota final. Cada desafio recebe a **mesma rubrica de 0 a 4** dos projetos, em uma linha própria da issue de feedback daquele projeto, e a nota dele é `soma / 16 × 10`. Para não contar duas vezes, o desafio **fica fora da nota do projeto**: a rubrica do projeto olha os demais itens do enunciado. O Projeto 0 não tem desafio porque é diagnóstico e ainda não há técnica a transferir; o Projeto 7 não tem porque ele é o próprio projeto integrador, avaliado nos 25 %.
 
 O que se avalia é a **transferência**: contexto novo, contrato novo, código escrito outra vez. Entregar o programa do projeto com os nomes trocados não cumpre o desafio.
 
@@ -36,18 +36,17 @@ Os 41 itens de Autoteste dos materiais são registrados no caderno individual (`
 |---|---|---|
 | contagem | itens marcados por material e compilação dos programas citados | `make estudos` |
 | autoria e ritmo | quem registrou e quando, ao longo das aulas | `git log --follow -- estudos/<usuario-github>.md` |
-| compreensão | o estudante sustenta o que registrou | dois itens sorteados do material, explicados na entrega do projeto |
+| leitura | o item responde à pergunta do Autoteste, com as palavras do estudante e exemplo próprio | leitura do caderno ao lado dos materiais |
 
-As respostas dos Autotestes estão publicadas nos materiais; por isso o caderno sozinho não comprova aprendizagem. A terceira camada é a que decide, e alimenta a dimensão **comunicação** da rubrica.
+As respostas dos Autotestes estão publicadas nos materiais; por isso item marcado não basta. A terceira camada é a que decide: item que copia a resposta publicada, ou que responde a outra pergunta, não conta.
 
-A nota dos 10 % tem duas metades:
+A nota dos 10 % vem do caderno:
 
 ```text
-nota = 5 × (itens sustentados / 41) + 5 × (média de comunicação / 4)
+nota = 10 × (itens válidos / 41)
 ```
 
-- **itens sustentados** são os itens do caderno marcados e preenchidos; um item sorteado na arguição que o estudante não consegue explicar deixa de contar;
-- **média de comunicação** é a média dos níveis da dimensão *comunicação* nos oito projetos.
+**Itens válidos** são os itens marcados e preenchidos que, na leitura, respondem à pergunta do Autoteste com as palavras do estudante.
 
 ## Rubrica comum (0 a 4)
 
@@ -57,13 +56,12 @@ nota = 5 × (itens sustentados / 41) + 5 × (média de comunicação / 4)
 | algoritmo | correto, finito e decomposto | correto no contrato | falhas localizadas | incompleto | ausente |
 | C | compila sem avisos e é adequado | funciona nos casos centrais | parcial/avisos | erros recorrentes | não compila |
 | testes | normais, limites e adversos | variedade adequada | só casos felizes | sem evidência clara | ausentes |
-| comunicação | justifica e explica tudo | explica a solução | explica partes | não sustenta decisões | ausente |
 
 ## Da rubrica à nota
 
-Cada entrega recebe os cinco níveis, que somam no máximo 20 pontos: a nota do projeto é `soma / 20 × 10`. Os pesos da composição se aplicam depois, sobre as notas já calculadas.
+Cada entrega recebe os quatro níveis, que somam no máximo 16 pontos: a nota do projeto é `soma / 16 × 10`. Os pesos da composição se aplicam depois, sobre as notas já calculadas.
 
-O **Projeto 0 não tem código**: nele a dimensão *C* não é pontuada, as outras quatro somam no máximo 16 pontos e a nota é `soma / 16 × 10`.
+O **Projeto 0 não tem código**: nele a dimensão *C* não é pontuada, as outras três somam no máximo 12 pontos e a nota é `soma / 12 × 10`.
 
 ## Prazo, feedback e recuperação
 
@@ -73,4 +71,4 @@ O feedback chega em uma *issue* por projeto no repositório do estudante, com a 
 
 Na nota, a recuperação **substitui**: quando a correção é aceita e a issue é fechada, a rubrica é reavaliada e a nota nova entra no lugar da nota da entrega, sem teto e sem média com a anterior. O mesmo vale para o desafio individual.
 
-A rotina de correção, com as três passagens e os comandos, está em [corrigir as entregas](correcao.md).
+A rotina de correção, com as duas passagens e os comandos, está em [corrigir as entregas](correcao.md).

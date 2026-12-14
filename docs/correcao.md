@@ -1,20 +1,19 @@
 # Corrigir as entregas (professor)
 
-Este documento é do professor. Ele descreve a rotina de correção de um projeto: o que conferir por máquina, o que ler, o que perguntar e onde registrar o feedback. Os estudantes usam o [guia de entrega](entrega.md); a composição da nota e a rubrica estão na [avaliação](avaliacao.md); a criação dos repositórios está em [preparar a turma](turmas.md).
+Este documento é do professor. Ele descreve a rotina de correção de um projeto: o que conferir por máquina, o que ler e onde registrar o feedback. Os estudantes usam o [guia de entrega](entrega.md); a composição da nota e a rubrica estão na [avaliação](avaliacao.md); a criação dos repositórios está em [preparar a turma](turmas.md).
 
-A entrega é o **estado do repositório do estudante no GitHub no prazo** — não há arquivo recebido, nem formulário. Corrigir, aqui, é ler um repositório em três passagens.
+A entrega é o **estado do repositório do estudante no GitHub no prazo** — não há arquivo recebido, nem formulário. Corrigir, aqui, é ler um repositório em duas passagens.
 
-## Por que três passagens
+## Por que duas passagens
 
-As respostas dos Autotestes estão publicadas nos materiais e qualquer programa pode ter sido gerado por uma ferramenta. Nenhuma evidência sozinha sustenta uma nota:
+As respostas dos Autotestes estão publicadas nos materiais e qualquer programa pode ter sido gerado por uma ferramenta. Por isso arquivo presente não basta: a nota vem do que a leitura confirma executando.
 
 | Passagem | O que decide | Custo por estudante |
 |---|---|---|
 | 1. mecânica | compila sem avisos; artefatos presentes; ritmo dos commits | segundos, em lote |
 | 2. leitura | compreensão, algoritmo e qualidade dos testes | 10 a 15 minutos |
-| 3. arguição | se o estudante sustenta o que entregou | 5 minutos, presencial |
 
-A passagem 1 não dá nota: ela diz onde olhar e evita que você gaste leitura num repositório que não compila. A passagem 3 é a que decide em caso de dúvida, e é a única que distingue trabalho próprio de trabalho apresentado como próprio.
+A passagem 1 não dá nota: ela diz onde olhar e evita que você gaste leitura num repositório que não compila. A passagem 2 é a que dá nota.
 
 ## 1. Passagem mecânica
 
@@ -61,7 +60,7 @@ fernanda           CP.R        0   --      1      2      3/5       2 2026-05-15 
 Três avisos sobre o que essa tabela é:
 
 - **As colunas `Diário` e `Testes` são indício, não prova.** O script procura padrão de texto: contrato com algum campo preenchido, seção de Portugol não vazia, linha de retrospectiva que não seja a pergunta do modelo. Um `CPTR` só diz que há o que ler.
-- **O script não executa nada do estudante.** Ele compila com `-c` e as opções do curso; não roda `make`, nem os programas. Rodar o programa é parte da passagem 3, com você presente.
+- **O script não executa nada do estudante.** Ele compila com `-c` e as opções do curso; não roda `make`, nem os programas. Rodar o programa é parte da passagem 2, e é você quem decide o que rodar.
 - **Entrega incompleta não é erro.** O script só sai com código 1 quando um repositório não pôde ser lido — convite não aceito, ramo não publicado, pasta do projeto ausente.
 
 `Avisos` maior que zero já responde um critério de aceitação de todos os projetos ("compila sem avisos") e a dimensão **C** da rubrica. `Commits` igual a 1 com `Último` na data do prazo responde a dimensão **compreensão** antes de você abrir o diário: não houve processo.
@@ -74,7 +73,7 @@ Abra o diário e leia nesta ordem — ela vai do que é mais rápido de refutar 
 2. **Tabela de testes.** Procure o que a coluna *Saída obtida* diz. Se ela repete a esperada em todas as linhas, trate como ausência de evidência: rode um caso você mesmo e compare. Confira se há caso-limite e caso adverso, não só o caminho feliz. Dimensão *testes*.
 3. **Portugol.** Deve ser o algoritmo na notação do curso, não o C traduzido linha a linha. Portugol escrito depois do código tem uma assinatura clara: usa as estruturas de C e não trata os casos que o programa não trata. Dimensão *algoritmo*.
 4. **Programa.** Leia procurando o que o contrato prometeu e o código não faz. Dimensões *algoritmo* e *C*.
-5. **Retrospectiva e declaração de IA.** A pergunta "o que você consegue explicar sem consultar o material?" orienta o sorteio da passagem 3. Declaração ausente é item do checklist não cumprido; declaração honesta e detalhada não reduz nota alguma. Dimensão *comunicação*.
+5. **Retrospectiva e declaração de IA.** Declaração ausente é item do checklist não cumprido; declaração honesta e detalhada não reduz nota alguma.
 6. **Histórico.** `git log` da pasta do projeto, para ver se o diário acompanhou o trabalho ou foi escrito no fim:
 
    ```bash
@@ -82,21 +81,9 @@ Abra o diário e leia nesta ordem — ela vai do que é mais rápido de refutar 
        -- projetos/01-sequencia-e-expressoes
    ```
 
-Dois sinais que mudam a ordem das coisas: **diário preenchido num único commit no dia do prazo** e **programa cuja sofisticação não aparece em lugar nenhum do diário**. Nenhum dos dois é prova de nada — ambos são motivo para que a arguição venha antes da nota.
+Dois sinais que mudam a ordem das coisas: **diário preenchido num único commit no dia do prazo** e **programa cuja sofisticação não aparece em lugar nenhum do diário**. Nenhum dos dois é prova de nada — ambos são motivo para ler com mais cuidado: rode mais casos e confira se o diário descreve o programa que está na pasta.
 
-## 3. Arguição
-
-Cinco minutos, no horário de aula, com o programa rodando na máquina do estudante:
-
-1. **Dois itens sorteados** do Autoteste do material daquele projeto, entre os que ele marcou no caderno. Peça a explicação com as palavras dele, não a resposta do material.
-2. **Uma linha do programa**, escolhida por você: "o que acontece aqui se a entrada for zero?"
-3. **Um caso de teste novo**, que você inventa na hora, dentro do contrato declarado. Ele roda e explica a saída.
-
-O que diferencia os níveis da rubrica na dimensão *comunicação*: responder **4** é justificar a decisão e dizer o que aconteceria se fosse diferente; **2** é descrever o que o código faz sem explicar por quê; **1** é não sustentar a própria entrega. Código que o estudante não explica não recebe nota por existir — essa regra está dita a ele no [guia de entrega](entrega.md).
-
-No Projeto 7 a arguição é maior e está no próprio enunciado: ele demonstra uma parte sorteada do sistema.
-
-## 4. Registrar o feedback
+## 3. Registrar o feedback
 
 O feedback vai numa **issue por projeto**, no repositório do estudante. Motivo: fica datada, fica no mesmo lugar da evidência, e o commit de correção pode citá-la. O estudante é notificado pelo GitHub e vê a pendência na aba *Issues*.
 
@@ -116,7 +103,6 @@ Modelo do corpo:
 | algoritmo | 4 | |
 | C | 2 | compila com aviso de conversão em `cantina.c:14` |
 | testes | 2 | só casos normais; falta limite e adverso |
-| comunicação | 3 | explicou a expressão; não sustentou a escolha do tipo |
 
 ## Desafio individual
 
@@ -126,7 +112,6 @@ Modelo do corpo:
 | algoritmo | 3 | |
 | C | 4 | |
 | testes | 2 | só casos normais |
-| comunicação | 3 | |
 
 ## Para corrigir
 
@@ -146,7 +131,7 @@ Duas regras para essa issue:
 - **Sem dado pessoal e sem a nota final.** Níveis da rubrica, sim; matrícula, não; a nota é lançada no sistema institucional. A issue é parte do repositório, e repositório pode ser aberto ou arquivado depois.
 - **Quem fecha é você**, quando a correção entra. Issue aberta é pendência visível para os dois lados.
 
-## 5. Recuperação
+## 4. Recuperação
 
 A correção vem em **commits novos**, nunca sobrescrevendo a entrega: o histórico é que mostra a evolução. Junto, o estudante registra no diário o bloco com quatro campos — defeito, causa, correção e teste que comprova a mudança.
 
@@ -161,7 +146,7 @@ Depois rode a passagem 1 outra vez no projeto: `Avisos` em zero é condição pa
 
 Aceita a correção, reavalie a rubrica, registre os níveis novos num comentário da issue e feche-a. A nota nova **substitui** a da entrega, sem teto e sem média com a anterior; o mesmo vale para o desafio individual.
 
-## 6. Prazo
+## 5. Prazo
 
 O prazo de um projeto é a **última aula do intervalo daquele projeto** no [guia de avanço](guia-de-avanco.md) — Projeto 1 termina na aula 26, Projeto 2 na 44, e assim por diante. Publique as datas correspondentes na primeira aula do ano letivo; os estudantes anotam na coluna *Prazo* do quadro de acompanhamento.
 
@@ -169,16 +154,16 @@ Vale o último commit **enviado ao GitHub** até a data. É isso que `--data` co
 
 A data gravada num commit é escolhida por quem o cria, então ela não prova quando o trabalho chegou. Com `--data`, o script consulta o **registro de envios** do repositório no GitHub (a aba *Activity*) e confere o commit em que o ramo padrão estava ao fim do dia do prazo, no horário de Brasília. Essa consulta usa o [GitHub CLI](https://cli.github.com) autenticado. Sem ele, ou se a consulta falhar, o script recorre à data do commit e marca o estudante com `*`: nessa linha, `Depois` é indício, e a conferência é sua, em `https://github.com/IFG-RSS/atp-2026-<rótulo>/activity`.
 
-## 7. Da rubrica à nota
+## 6. Da rubrica à nota
 
-Cada projeto recebe cinco níveis de 0 a 4, somando no máximo 20 pontos; a nota do projeto é `soma / 20 × 10`. No Projeto 0, que não tem código, a dimensão *C* fica de fora e a nota é `soma / 16 × 10`.
+Cada projeto recebe quatro níveis de 0 a 4, somando no máximo 16 pontos; a nota do projeto é `soma / 16 × 10`. No Projeto 0, que não tem código, a dimensão *C* fica de fora e a nota é `soma / 12 × 10`.
 
 | Parcela | Como se calcula |
 |---|---|
 | projetos 0 a 6 (45 %) | média simples das sete notas |
 | desafios individuais (20 %) | média simples das seis notas, cada uma pela mesma rubrica |
 | projeto integrador (25 %) | nota do Projeto 7 |
-| diário, revisão e retrospectivas (10 %) | `5 × (itens sustentados / 41) + 5 × (média de comunicação / 4)` |
+| diário, revisão e retrospectivas (10 %) | `10 × (itens válidos / 41)`, com os itens do caderno que a leitura confirma |
 
 A [avaliação](avaliacao.md) é a referência dessas regras, inclusive da lista dos desafios individuais, que ficam dentro dos enunciados dos projetos 1 a 6.
 

@@ -404,4 +404,4 @@ if [ "$falhas" -gt 0 ]; then
     echo "$falhas repositório(s) não pôde(puderam) ser conferido(s)."
     exit 1
 fi
-echo "Todos os repositórios foram lidos. A leitura do diário e a arguição são a próxima etapa."
+echo "Todos os repositórios foram lidos. A leitura do diário é a próxima etapa."
